@@ -4,6 +4,7 @@ import { user, initialCart } from './data/user.js'
 import { addToCart, FREE_SHIPPING_THRESHOLD, money } from './cart.js'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
+import RelatedProducts from './components/RelatedProducts.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
 
 export default function App() {
@@ -24,7 +25,10 @@ export default function App() {
       <p className="promo">🚚 Free shipping on orders over {money(FREE_SHIPPING_THRESHOLD)}</p>
       <main className="layout">
         <ProductGrid products={products} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <div className="side">
+          <Cart cart={cart} setCart={setCart} />
+          <RelatedProducts cart={cart} onAdd={(id) => setCart((c) => addToCart(c, id))} />
+        </div>
       </main>
     </div>
   )
