@@ -49,4 +49,19 @@ export function setQty(cart, productId, qty) {
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
+export const RECOMMENDATION_LIMIT = 3
+
+// Products not in the cart, scored by tags shared with cart items. Ties and
+// zero-score products fall back to bestseller order. Deterministic.
+export function recommend(cart, limit = RECOMMENDATION_LIMIT) {
+  const inCart = new Set(cart.map((l) => l.productId))
+  const cartTags = new Set(lineItems(cart).flatMap(({ product }) => product.tags))
+  return products
+    .filter((p) => !inCart.has(p.id))
+    .map((product) => ({ product, score: product.tags.filter((t) => cartTags.has(t)).length }))
+    .sort((a, b) => b.score - a.score || a.product.bestsellerRank - b.product.bestsellerRank)
+    .slice(0, limit)
+    .map(({ product }) => product)
+}
+
 export const money = (n) => `$${n.toFixed(2)}`
