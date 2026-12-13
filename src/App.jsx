@@ -14,7 +14,7 @@ export default function App() {
     <div className="app">
       <header className="header">
         <div className="brand">
-          <h1>Factory Shop</h1>
+          <h1>Factory Shop (preview test)</h1>
           <LiveBadge />
         </div>
         <a className="profile" href="#cart">
