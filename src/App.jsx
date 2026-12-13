@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { listProducts } from './services/catalog/index.js'
-import { getCurrentUser } from './services/profile/index.js'
+import { getCurrentUser, getPreferredCategories, setPreferredCategories } from './services/profile/index.js'
 import { loadCart, addToCart, itemCount } from './services/cart/index.js'
 import { FREE_SHIPPING_THRESHOLD, money } from './services/pricing/index.js'
 import PortGlyph from './design/PortGlyph.jsx'
@@ -12,7 +12,16 @@ import LiveBadge from './components/LiveBadge.jsx'
 export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
+  const [preferredCategories, setPreferred] = useState(getPreferredCategories)
   const count = itemCount(cart)
+  const togglePreference = (category) =>
+    setPreferred(
+      setPreferredCategories(
+        preferredCategories.includes(category)
+          ? preferredCategories.filter((c) => c !== category)
+          : [...preferredCategories, category],
+      ),
+    )
 
   return (
     <div className="app">
@@ -41,7 +50,7 @@ export default function App() {
       </p>
       <main className="layout">
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <Cart cart={cart} setCart={setCart} preferredCategories={preferredCategories} onTogglePreference={togglePreference} />
       </main>
     </div>
   )
