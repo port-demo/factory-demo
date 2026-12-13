@@ -1,4 +1,6 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, addToCart } from '../services/cart/index.js'
+import { listCategories } from '../services/catalog/index.js'
+import { suggestProducts } from '../services/recommendations/index.js'
 import {
   lineItems,
   subtotal,
@@ -11,8 +13,9 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, preferredCategories, onTogglePreference }) {
   const items = lineItems(cart)
+  const suggestions = suggestProducts(cart, preferredCategories)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
   return (
@@ -48,6 +51,34 @@ export default function Cart({ cart, setCart }) {
           />
         </div>
       )}
+      <section className="suggestions" aria-label="You might also like">
+        <h3>You might also like</h3>
+        {suggestions.length === 0 && <p className="cart-empty">No suggestions right now.</p>}
+        {suggestions.map((product) => (
+          <div className="line" key={product.id}>
+            <span>{product.name}</span>
+            <span>{money(product.price)}</span>
+            <Button size="small" iconOnly aria-label={`Add ${product.name} to cart`} onClick={() => setCart(addToCart(cart, product.id))}>
+              +
+            </Button>
+          </div>
+        ))}
+        <details className="preferences">
+          <summary>Your preferences</summary>
+          <div className="pref-chips">
+            {listCategories().map((category) => (
+              <Button
+                size="small"
+                key={category}
+                aria-pressed={preferredCategories.includes(category)}
+                onClick={() => onTogglePreference(category)}
+              >
+                {category}
+              </Button>
+            ))}
+          </div>
+        </details>
+      </section>
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
