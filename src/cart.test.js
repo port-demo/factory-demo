@@ -7,9 +7,12 @@ import {
   addToCart,
   setQty,
   freeShippingProgress,
+  recommendations,
+  MAX_RECOMMENDATIONS,
   SHIPPING_FLAT,
   FREE_SHIPPING_THRESHOLD,
 } from './cart.js'
+import { products } from './data/products.js'
 import { initialCart } from './data/user.js'
 
 test('starting cart subtotal', () => {
@@ -79,4 +82,57 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+const ids = (list) => list.map((p) => p.id)
+const byId = (id) => products.find((p) => p.id === id)
+
+test('recommendations never include items already in the cart', () => {
+  const cart = cartOf([6, 1], [5, 2])
+  const recs = ids(recommendations(cart))
+  assert.equal(recs.includes(6), false)
+  assert.equal(recs.includes(5), false)
+})
+
+test('recommendations favour categories present in the cart, then ties by id', () => {
+  const recs = recommendations(cartOf([6, 1])) // kitchen: 2 (bottle) first, then featured
+  assert.equal(recs[0].id, 2)
+  assert.equal(recs[0].category, byId(6).category)
+})
+
+test('recommendations rank by quantity-weighted category', () => {
+  // tech x3 outweighs kitchen x1
+  const recs = recommendations(cartOf([3, 3], [6, 1]))
+  assert.equal(recs[0].category, 'tech')
+  assert.equal(recs[0].id, 9)
+})
+
+test('recommendations respect the limit and default to MAX_RECOMMENDATIONS', () => {
+  const cart = cartOf([3, 1])
+  assert.equal(recommendations(cart).length, MAX_RECOMMENDATIONS)
+  assert.equal(recommendations(cart, 2).length, 2)
+})
+
+test('recommendations fill with featured products when matches run short', () => {
+  const recs = recommendations(cartOf([6, 1])) // only 1 other kitchen product
+  assert.equal(recs.length, MAX_RECOMMENDATIONS)
+  assert.deepEqual(ids(recs).slice(1).every((id) => byId(id).featured), true)
+  assert.equal(new Set(ids(recs)).size, recs.length)
+})
+
+test('empty cart recommends featured products only', () => {
+  const recs = recommendations([])
+  assert.equal(recs.length, MAX_RECOMMENDATIONS)
+  assert.equal(recs.every((p) => p.featured), true)
+})
+
+test('recommendations are empty when nothing qualifies', () => {
+  const all = products.map((p) => ({ productId: p.id, qty: 1 }))
+  assert.deepEqual(recommendations(all), [])
+})
+
+test('adding a recommended product removes it from the recommendations', () => {
+  const cart = cartOf([6, 1])
+  const first = recommendations(cart)[0]
+  assert.equal(ids(recommendations(addToCart(cart, first.id))).includes(first.id), false)
 })
