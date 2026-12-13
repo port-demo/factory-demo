@@ -17,3 +17,6 @@ export const products = [
   { id: 15, name: 'Sticker Pack', price: 5.0, emoji: '✨' },
   { id: 16, name: 'Throw Blanket', price: 42.0, emoji: '🛋️' },
 ]
+
+// Curated, non-personalized "popular" product ids, most popular first.
+export const popularProductIds = [3, 11, 1, 14, 2, 8, 10, 4]
