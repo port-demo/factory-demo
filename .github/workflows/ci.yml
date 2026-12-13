@@ -1,16 +1,18 @@
 name: ci
-# Dispatched by the Port `test` workflow (Test stage of the idea_to_production factory line).
-# Runs the build and test suite on factory/<work_item>, then reports the outcome to the factory.
+# Build and test on every pull request, so the Build stage's `ci_green` checkpoint (a Port entity wait on the
+# pull request) sees real results. Also still dispatchable by a Port workflow with a work item, in which case it
+# reports the outcome to the factory.
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       work_item:
         description: Factory work item id (e.g. wi-b1ce51f4)
-        required: true
+        required: false
         type: string
       stage_run:
         description: Factory stage run id to report against
-        required: true
+        required: false
         type: string
 
 permissions:
@@ -25,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: factory/${{ inputs.work_item }}
+          ref: ${{ inputs.work_item && format('factory/{0}', inputs.work_item) || '' }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -35,7 +37,7 @@ jobs:
       - run: npm test
 
       - name: Report to the factory
-        if: always()
+        if: always() && inputs.work_item != '' && inputs.stage_run != ''
         env:
           JOB_STATUS: ${{ job.status }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
