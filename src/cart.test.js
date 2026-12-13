@@ -9,8 +9,11 @@ import {
   freeShippingProgress,
   SHIPPING_FLAT,
   FREE_SHIPPING_THRESHOLD,
+  RECOMMENDATION_LIMIT,
+  recommend,
 } from './cart.js'
 import { initialCart } from './data/user.js'
+import { products } from './data/products.js'
 
 test('starting cart subtotal', () => {
   assert.equal(subtotal(initialCart), 14.0 + 2 * 12.5)
@@ -79,4 +82,69 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+const ids = (list) => list.map((p) => p.id)
+const byPopularity = [...products].sort((a, b) => a.popularity - b.popularity)
+
+test('recommend: empty cart returns the most popular products', () => {
+  const recs = recommend([])
+  assert.equal(recs.length, RECOMMENDATION_LIMIT)
+  assert.deepEqual(ids(recs), ids(byPopularity.slice(0, RECOMMENDATION_LIMIT)))
+})
+
+test('recommend: starting cart gets a full list that excludes cart items', () => {
+  const recs = recommend(initialCart)
+  const inCart = initialCart.map((l) => l.productId)
+  assert.equal(recs.length, RECOMMENDATION_LIMIT)
+  assert.equal(recs.some((p) => inCart.includes(p.id)), false)
+  assert.equal(new Set(ids(recs)).size, recs.length)
+})
+
+test('recommend: ranks by shared tags, then popularity, then id', () => {
+  const catalog = [
+    { id: 1, tags: ['a'], popularity: 9 },
+    { id: 2, tags: ['a', 'b'], popularity: 9 },
+    { id: 3, tags: ['b'], popularity: 2 },
+    { id: 4, tags: ['b'], popularity: 2 },
+    { id: 5, tags: ['a', 'b'], popularity: 5 },
+    { id: 6, tags: ['z'], popularity: 1 },
+  ]
+  const recs = recommend(cartOf([1, 1], [3, 1]), catalog, catalog.length)
+  // cart tags {a, b}: 2 and 5 share two (popularity 5 before 9); 4 shares one; 6 shares none
+  assert.deepEqual(ids(recs), [5, 2, 4, 6])
+})
+
+test('recommend: tie on score and popularity breaks by id', () => {
+  const catalog = [
+    { id: 8, tags: ['a'], popularity: 1 },
+    { id: 7, tags: ['a'], popularity: 1 },
+    { id: 9, tags: ['a'], popularity: 1 },
+  ]
+  assert.deepEqual(ids(recommend([], catalog, catalog.length)), [7, 8, 9])
+})
+
+test('recommend: tops up with popular items when few products share a tag', () => {
+  const catalog = [
+    { id: 1, tags: ['a'], popularity: 5 },
+    { id: 2, tags: ['a'], popularity: 4 },
+    { id: 3, tags: ['x'], popularity: 3 },
+    { id: 4, tags: ['y'], popularity: 1 },
+    { id: 5, tags: ['z'], popularity: 2 },
+  ]
+  const recs = recommend(cartOf([1, 1]), catalog, RECOMMENDATION_LIMIT)
+  assert.deepEqual(ids(recs), [2, 4, 5]) // one tag match, then the most popular others
+})
+
+test('recommend: adding a recommended item removes it and the next best takes its place', () => {
+  const before = recommend(initialCart)
+  const after = recommend(addToCart(initialCart, before[0].id))
+  assert.equal(after.some((p) => p.id === before[0].id), false)
+  assert.equal(after.length, RECOMMENDATION_LIMIT)
+})
+
+test('recommend: same cart gives the same order and does not mutate the catalog', () => {
+  const snapshot = ids(products)
+  assert.deepEqual(ids(recommend(initialCart)), ids(recommend(initialCart)))
+  assert.deepEqual(ids(products), snapshot)
 })

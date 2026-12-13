@@ -92,6 +92,20 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .shipping-tracker.unlocked .shipping-bar-fill { background: var(--accent-dark); }
 @media (prefers-reduced-motion: reduce) { .shipping-bar-fill { transition: none; } }
 
+/* Recommendations (compact cards under the cart totals) */
+.recommendations { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.recommendations h2 { font-size: 15px; margin: 0 0 8px; }
+.recommendations-list { display: grid; gap: 8px; }
+.recommendations .card {
+  display: grid; grid-template-columns: 44px 1fr auto; grid-template-areas: "emoji name button" "emoji price button";
+  align-items: center; column-gap: 10px; padding: 8px 10px; text-align: left; transform: none;
+}
+.recommendations .card:hover { transform: none; }
+.recommendations .emoji { grid-area: emoji; width: 44px; height: 44px; font-size: 22px; }
+.recommendations .card h3 { grid-area: name; margin: 0; font-size: 13px; }
+.recommendations .card p { grid-area: price; margin: 0; font-size: 13px; }
+.recommendations .card button { grid-area: button; width: auto; margin: 0; padding: 6px 10px; font-size: 12px; }
+
 /* Live Production badge (demo cue, lives in the header) */
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .live-badge {

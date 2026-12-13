@@ -2,6 +2,7 @@ import { products } from './data/products.js'
 
 export const SHIPPING_FLAT = 7.99
 export const FREE_SHIPPING_THRESHOLD = 75
+export const RECOMMENDATION_LIMIT = 3
 
 // Scale shared by cents-per-dollar and percent-of-full.
 const SCALE = 100
@@ -47,6 +48,19 @@ export function addToCart(cart, productId) {
 export function setQty(cart, productId, qty) {
   if (qty <= 0) return cart.filter((l) => l.productId !== productId)
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
+}
+
+// Products not in the cart, best first: most tags shared with the cart items, then
+// popularity rank (1 = most popular), then id. Products sharing no tag come last, so the
+// list is topped up with popular items. Deterministic; never contains cart items.
+export function recommend(cart, catalog = products, limit = RECOMMENDATION_LIMIT) {
+  const inCart = new Set(cart.map((l) => l.productId))
+  const cartTags = new Set(catalog.filter((p) => inCart.has(p.id)).flatMap((p) => p.tags))
+  const score = (p) => p.tags.filter((t) => cartTags.has(t)).length
+  return catalog
+    .filter((p) => !inCart.has(p.id))
+    .sort((a, b) => score(b) - score(a) || a.popularity - b.popularity || a.id - b.id)
+    .slice(0, limit)
 }
 
 export const money = (n) => `$${n.toFixed(2)}`
