@@ -1,7 +1,9 @@
 import { products } from './data/products.js'
+import pairings from './data/pairings.json' with { type: 'json' }
 
 export const SHIPPING_FLAT = 7.99
 export const FREE_SHIPPING_THRESHOLD = 75
+export const MAX_PAIRED = 3
 
 // Scale shared by cents-per-dollar and percent-of-full.
 const SCALE = 100
@@ -47,6 +49,17 @@ export function addToCart(cart, productId) {
 export function setQty(cart, productId, qty) {
   if (qty <= 0) return cart.filter((l) => l.productId !== productId)
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
+}
+
+// "Frequently bought together": up to MAX_PAIRED curated pairings for a product,
+// skipping unknown ids, the product itself and anything already in the cart.
+export function pairedProducts(productId, cart) {
+  const inCart = new Set(cart.map((l) => l.productId))
+  return (pairings[productId] ?? [])
+    .filter((id) => id !== productId && !inCart.has(id))
+    .map((id) => products.find((p) => p.id === id))
+    .filter(Boolean)
+    .slice(0, MAX_PAIRED)
 }
 
 export const money = (n) => `$${n.toFixed(2)}`

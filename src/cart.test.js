@@ -7,6 +7,8 @@ import {
   addToCart,
   setQty,
   freeShippingProgress,
+  pairedProducts,
+  MAX_PAIRED,
   SHIPPING_FLAT,
   FREE_SHIPPING_THRESHOLD,
 } from './cart.js'
@@ -79,4 +81,24 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+test('pairedProducts returns curated pairings in order, capped at MAX_PAIRED', () => {
+  const ids = pairedProducts(1, []).map((p) => p.id)
+  assert.equal(ids.length, MAX_PAIRED)
+  assert.deepEqual(ids, [2, 8, 12])
+})
+
+test('pairedProducts excludes items already in the cart and the next one takes the slot', () => {
+  const ids = pairedProducts(1, cartOf([8, 1])).map((p) => p.id)
+  assert.deepEqual(ids, [2, 12, 5])
+})
+
+test('pairedProducts never includes the viewed product', () => {
+  assert.equal(pairedProducts(1, []).some((p) => p.id === 1), false)
+})
+
+test('pairedProducts is empty when every pairing is in the cart or the product is unknown', () => {
+  assert.deepEqual(pairedProducts(1, cartOf([2, 1], [8, 1], [12, 1], [5, 1])), [])
+  assert.deepEqual(pairedProducts(999, []), [])
 })
