@@ -8,6 +8,7 @@ import LiveBadge from './components/LiveBadge.jsx'
 
 export default function App() {
   const [cart, setCart] = useState(initialCart)
+  const addProduct = (id) => setCart((c) => addToCart(c, id))
   const count = cart.reduce((n, l) => n + l.qty, 0)
 
   return (
@@ -23,8 +24,8 @@ export default function App() {
       </header>
       <p className="promo">🚚 Free shipping on orders over {money(FREE_SHIPPING_THRESHOLD)}</p>
       <main className="layout">
-        <ProductGrid products={products} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <ProductGrid products={products} onAdd={addProduct} />
+        <Cart cart={cart} setCart={setCart} onAdd={addProduct} />
       </main>
     </div>
   )
