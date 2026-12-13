@@ -1,3 +1,4 @@
+import Recommendations from './Recommendations.jsx'
 import {
   lineItems,
   subtotal,
@@ -9,7 +10,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
 } from '../cart.js'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, onAdd }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
@@ -51,6 +52,7 @@ export default function Cart({ cart, setCart }) {
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
       <div className="row total"><span>Total</span><span>{money(total(cart))}</span></div>
+      <Recommendations cart={cart} onAdd={onAdd} />
     </aside>
   )
 }
