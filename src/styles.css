@@ -135,3 +135,13 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .card { padding: 14px 10px; }
   .emoji { width: 68px; height: 68px; font-size: 36px; }
 }
+
+/* Recommendations */
+.recommendations { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+.recommendations h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: -0.01em; }
+.rec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.rec-card { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 10px 8px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; }
+.rec-emoji { font-size: 28px; line-height: 1; }
+.rec-price { color: var(--muted); }
+.rec-card button { margin-top: auto; width: 100%; background: var(--accent); border-color: var(--accent); color: #fff; }
+.rec-card button:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
