@@ -135,3 +135,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .card { padding: 14px 10px; }
   .emoji { width: 68px; height: 68px; font-size: 36px; }
 }
+
+/* Recommendations (cart page) */
+.recommendations { margin-top: 14px; }
+.recommendations h3 { margin: 0 0 4px; font-size: 15px; }
+.recommendation { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; }
+.recommendation > span { flex: 1; min-width: 0; }
+.recommendation .muted { color: var(--muted); margin-left: 4px; }

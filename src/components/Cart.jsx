@@ -8,10 +8,12 @@ import {
   freeShippingProgress,
   FREE_SHIPPING_THRESHOLD,
 } from '../cart.js'
+import { recommend } from '../recommendations.js'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, onAdd }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
+  const recommendations = recommend(cart)
 
   return (
     <aside className="cart" id="cart">
@@ -47,6 +49,17 @@ export default function Cart({ cart, setCart }) {
           </div>
         </div>
       )}
+      <section className="recommendations" aria-label="Recommended for you">
+        <h3>Recommended for you</h3>
+        {recommendations.map((p) => (
+          <div className="recommendation" key={p.id}>
+            <span>
+              {p.emoji} {p.name} <span className="muted">{money(p.price)}</span>
+            </span>
+            <button onClick={() => onAdd(p.id)}>Add to cart</button>
+          </div>
+        ))}
+      </section>
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
