@@ -7,10 +7,13 @@ import {
   addToCart,
   setQty,
   freeShippingProgress,
+  recommend,
+  RECOMMENDATION_LIMIT,
   SHIPPING_FLAT,
   FREE_SHIPPING_THRESHOLD,
 } from './cart.js'
 import { initialCart } from './data/user.js'
+import { products } from './data/products.js'
 
 test('starting cart subtotal', () => {
   assert.equal(subtotal(initialCart), 14.0 + 2 * 12.5)
@@ -79,4 +82,30 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+test('recommend: empty cart returns top 3 bestsellers', () => {
+  assert.deepEqual(recommend([]).map((p) => p.id), [3, 2, 6])
+})
+
+test('recommend: never returns items already in the cart', () => {
+  const ids = recommend(initialCart).map((p) => p.id)
+  assert.equal(ids.length, RECOMMENDATION_LIMIT)
+  assert.equal(ids.includes(5) || ids.includes(6), false)
+})
+
+test('recommend: starting cart favours products sharing tags (mug, notebooks)', () => {
+  // Cart tags: kitchen, home, desk, stationery. 4 and 15 share two; 2 shares one and has the best rank of the rest.
+  assert.deepEqual(recommend(initialCart).map((p) => p.id), [4, 15, 2])
+})
+
+test('recommend: is deterministic and respects limit', () => {
+  assert.deepEqual(recommend(initialCart), recommend(initialCart))
+  assert.equal(recommend(initialCart, 2).length, 2)
+})
+
+test('recommend: returns what is left when fewer than limit remain, none when all in cart', () => {
+  const all = products.map((p) => ({ productId: p.id, qty: 1 }))
+  assert.deepEqual(recommend(all), [])
+  assert.equal(recommend(all.slice(2)).length, 2)
 })

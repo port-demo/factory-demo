@@ -24,7 +24,7 @@ export default function App() {
       <p className="promo">🚚 Free shipping on orders over {money(FREE_SHIPPING_THRESHOLD)}</p>
       <main className="layout">
         <ProductGrid products={products} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <Cart cart={cart} setCart={setCart} onAdd={(id) => setCart((c) => addToCart(c, id))} />
       </main>
     </div>
   )

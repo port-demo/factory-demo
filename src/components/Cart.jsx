@@ -5,12 +5,14 @@ import {
   total,
   setQty,
   money,
+  recommend,
   freeShippingProgress,
   FREE_SHIPPING_THRESHOLD,
 } from '../cart.js'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, onAdd }) {
   const items = lineItems(cart)
+  const recommendations = recommend(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
   return (
@@ -46,6 +48,21 @@ export default function Cart({ cart, setCart }) {
             <div className="shipping-bar-fill" style={{ width: `${percent}%` }} />
           </div>
         </div>
+      )}
+      {recommendations.length > 0 && (
+        <section className="recommendations" aria-label="Recommended products">
+          <h3>You might also like</h3>
+          <div className="recommendations-list">
+            {recommendations.map((p) => (
+              <div className="rec-card" key={p.id}>
+                <span className="rec-emoji">{p.emoji}</span>
+                <span className="rec-name">{p.name}</span>
+                <span className="rec-price">{money(p.price)}</span>
+                <button onClick={() => onAdd(p.id)}>Add</button>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
