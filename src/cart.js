@@ -49,4 +49,19 @@ export function setQty(cart, productId, qty) {
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
+export const RELATED_COUNT = 4
+
+// Related products for the cart: same categories as cart items (categories with more
+// cart items first, ties by product id), excluding items in the cart. Padded with other
+// products by id so the result always has `count` entries (when the catalog is big enough).
+export function relatedProducts(cart, count = RELATED_COUNT) {
+  const inCart = new Set(cart.map((l) => l.productId))
+  const weight = {}
+  for (const { product, qty } of lineItems(cart)) weight[product.category] = (weight[product.category] ?? 0) + qty
+  const candidates = products.filter((p) => !inCart.has(p.id))
+  const rank = (p) => weight[p.category] ?? 0
+  const sorted = [...candidates].sort((a, b) => rank(b) - rank(a) || a.id - b.id)
+  return sorted.slice(0, count)
+}
+
 export const money = (n) => `$${n.toFixed(2)}`

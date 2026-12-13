@@ -7,6 +7,8 @@ import {
   addToCart,
   setQty,
   freeShippingProgress,
+  relatedProducts,
+  RELATED_COUNT,
   SHIPPING_FLAT,
   FREE_SHIPPING_THRESHOLD,
 } from './cart.js'
@@ -79,4 +81,30 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+test('relatedProducts returns exactly RELATED_COUNT products', () => {
+  assert.equal(relatedProducts(initialCart).length, RELATED_COUNT)
+  assert.equal(relatedProducts([]).length, RELATED_COUNT)
+})
+
+test('relatedProducts excludes items in the cart and has no duplicates', () => {
+  const cart = cartOf([6, 1], [5, 2])
+  const ids = relatedProducts(cart).map((p) => p.id)
+  assert.equal(ids.includes(6) || ids.includes(5), false)
+  assert.equal(new Set(ids).size, ids.length)
+})
+
+test('relatedProducts prefers categories of cart items, ties by id', () => {
+  // 6=Ceramic Mug (kitchen) -> kitchen 2 first, then other products by id
+  assert.deepEqual(relatedProducts(cartOf([6, 1])).map((p) => p.id), [2, 1, 3, 4])
+  // 5=Notebook (stationery): 15 first
+  assert.equal(relatedProducts(cartOf([5, 1]))[0].id, 15)
+})
+
+test('relatedProducts weights categories by quantity and updates with the cart', () => {
+  const electronics = cartOf([3, 2], [6, 1])
+  assert.deepEqual(relatedProducts(electronics).slice(0, 3).map((p) => p.id), [9, 11, 14])
+  const kitchenHeavy = cartOf([3, 1], [6, 3])
+  assert.equal(relatedProducts(kitchenHeavy)[0].id, 2)
 })
