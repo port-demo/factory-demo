@@ -49,4 +49,32 @@ export function setQty(cart, productId, qty) {
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
+export const RECOMMENDATION_LIMIT = 4
+
+// Fixed complementary categories: what pairs well with a category in the cart.
+export const COMPLEMENTARY_CATEGORIES = {
+  travel: ['kitchen', 'outdoor', 'audio'],
+  kitchen: ['home', 'desk', 'travel'],
+  audio: ['desk', 'travel', 'fitness'],
+  desk: ['audio', 'kitchen', 'home'],
+  fitness: ['kitchen', 'audio', 'outdoor'],
+  outdoor: ['travel', 'fitness'],
+  home: ['kitchen', 'desk'],
+}
+
+// Pure: up to `limit` products not in the cart. Order: same category as a cart
+// item, then complementary category, then featured products as a fill-up.
+export function recommendations(cart, limit = RECOMMENDATION_LIMIT) {
+  const inCart = new Set(cart.map((l) => l.productId))
+  const cartCategories = new Set(lineItems(cart).map((l) => l.product.category))
+  const complementary = new Set(
+    [...cartCategories].flatMap((c) => COMPLEMENTARY_CATEGORIES[c] ?? []),
+  )
+  const available = products.filter((p) => !inCart.has(p.id))
+  const same = available.filter((p) => cartCategories.has(p.category))
+  const related = available.filter((p) => !cartCategories.has(p.category) && complementary.has(p.category))
+  const featured = available.filter((p) => p.featured && !same.includes(p) && !related.includes(p))
+  return [...same, ...related, ...featured].slice(0, limit)
+}
+
 export const money = (n) => `$${n.toFixed(2)}`

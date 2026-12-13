@@ -7,6 +7,8 @@ import {
   addToCart,
   setQty,
   freeShippingProgress,
+  recommendations,
+  RECOMMENDATION_LIMIT,
   SHIPPING_FLAT,
   FREE_SHIPPING_THRESHOLD,
 } from './cart.js'
@@ -79,4 +81,42 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+test('recommendations: starting cart gets up to the limit, none in the cart, no duplicates', () => {
+  const recs = recommendations(initialCart)
+  const ids = recs.map((p) => p.id)
+  assert.ok(recs.length > 0 && recs.length <= RECOMMENDATION_LIMIT)
+  assert.equal(new Set(ids).size, ids.length)
+  for (const l of initialCart) assert.equal(ids.includes(l.productId), false)
+})
+
+test('recommendations: empty cart shows only featured products', () => {
+  const recs = recommendations([])
+  assert.equal(recs.length, RECOMMENDATION_LIMIT)
+  assert.ok(recs.every((p) => p.featured))
+})
+
+test('recommendations: same-category items come first and in-cart items are excluded', () => {
+  const recs = recommendations(cartOf([5, 1]))
+  assert.deepEqual(recs.slice(0, 3).map((p) => p.id), [4, 9, 14])
+  assert.equal(recs.some((p) => p.id === 5), false)
+})
+
+test('recommendations: respects a custom limit', () => {
+  assert.equal(recommendations([], 2).length, 2)
+  assert.equal(recommendations(cartOf([5, 1]), 1).length, 1)
+})
+
+test('recommendations: fills remaining slots with featured products not in the cart', () => {
+  // Few same-category matches (Yoga Mat, fitness), so the rest comes from complementary/featured.
+  const recs = recommendations(cartOf([7, 1]))
+  assert.equal(recs.length, RECOMMENDATION_LIMIT)
+  assert.equal(recs.some((p) => p.id === 7), false)
+})
+
+test('recommendations: adding a recommended product removes it from the list', () => {
+  const first = recommendations(initialCart)[0]
+  const next = recommendations(addToCart(initialCart, first.id))
+  assert.equal(next.some((p) => p.id === first.id), false)
 })
