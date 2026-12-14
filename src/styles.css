@@ -85,6 +85,12 @@ h1, h2, h3 { font-weight: 500; }
 .section-head h2 { font-size: var(--text-2xl); line-height: 1.35; }
 .section-head p { color: var(--anchor-text-medium); font-size: var(--text-xs); }
 
+/* ---------- Footer ---------- */
+
+.footer { max-width: 1200px; margin: 0 auto; padding: var(--space-4) clamp(16px, 4vw, 32px) var(--space-6); text-align: center; }
+.footer-link { color: var(--color-gray-800); font-size: var(--text-xs); text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+
 /* ---------- Products ---------- */
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--space-3); }
