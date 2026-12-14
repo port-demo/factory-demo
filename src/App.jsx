@@ -41,7 +41,7 @@ export default function App() {
       </p>
       <main className="layout">
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <Cart cart={cart} setCart={setCart} firstName={user.name.split(' ')[0]} />
       </main>
     </div>
   )
