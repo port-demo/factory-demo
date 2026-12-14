@@ -1,4 +1,7 @@
-import { setQty } from '../services/cart/index.js'
+import { addToCart, setQty } from '../services/cart/index.js'
+import { getProduct } from '../services/catalog/index.js'
+import { getPurchasedProductIds } from '../services/profile/index.js'
+import { recommend } from '../services/recommendation/index.js'
 import {
   lineItems,
   subtotal,
@@ -11,9 +14,19 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 
+// A failure in recommendations must never break the cart, so it just means "no suggestions".
+function safeRecommendations(cart) {
+  try {
+    return recommend(cart, getPurchasedProductIds()).map(getProduct).filter(Boolean)
+  } catch {
+    return []
+  }
+}
+
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
+  const recommendations = safeRecommendations(cart)
 
   return (
     <aside className="ds-card cart" id="cart">
@@ -47,6 +60,20 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {recommendations.length > 0 && (
+        <section className="recommendations" aria-label="Recommended for you">
+          <h3>Recommended for you</h3>
+          {recommendations.map((product) => (
+            <div className="line" key={product.id}>
+              <span>{product.name}</span>
+              <span>{money(product.price)}</span>
+              <Button size="small" aria-label={`Add ${product.name} to cart`} onClick={() => setCart(addToCart(cart, product.id))}>
+                Add
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
