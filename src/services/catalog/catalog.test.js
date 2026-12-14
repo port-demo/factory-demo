@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, isAvailable, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,11 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('isAvailable is true unless a product is marked available: false', () => {
+  assert.equal(isAvailable(getProduct(6)), true)
+  assert.equal(isAvailable({ id: 99, name: 'No Flag' }), true)
+  assert.equal(isAvailable({ id: 99, name: 'Sold Out', available: false }), false)
+  assert.equal(isAvailable(undefined), false)
 })

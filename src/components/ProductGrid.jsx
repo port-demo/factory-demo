@@ -1,4 +1,5 @@
 import { money } from '../services/pricing/index.js'
+import { recordView } from '../services/profile/index.js'
 import Button from '../design/Button.jsx'
 import Label from '../design/Label.jsx'
 import ProductImage from './ProductImage.jsx'
@@ -16,7 +17,9 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
-export default function ProductGrid({ products, onAdd }) {
+export default function ProductGrid({ products, onAdd, onView }) {
+  // Opening or selecting a product counts as viewing it; the profile keeps the ids and the caller refreshes.
+  const view = (id) => onView?.(recordView(id))
   return (
     <section>
       <div className="section-head">
@@ -27,7 +30,7 @@ export default function ProductGrid({ products, onAdd }) {
         {products.map((p) => {
           const hue = CATEGORY_HUE[p.category] ?? 'grey'
           return (
-            <article className="ds-card card" key={p.id}>
+            <article className="ds-card card" key={p.id} onClick={() => view(p.id)} onFocus={() => view(p.id)}>
               <ProductImage product={p} />
               <div className="card-body">
                 <Label hue={hue}>{p.category}</Label>
