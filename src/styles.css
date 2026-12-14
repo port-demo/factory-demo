@@ -105,8 +105,12 @@ h1, h2, h3 { font-weight: 500; }
 
 /* ---------- Cart ---------- */
 
-.cart { padding: var(--space-4); position: sticky; top: 72px; }
+.side { position: sticky; top: 72px; display: flex; flex-direction: column; gap: var(--space-3); }
+.cart { padding: var(--space-4); }
 .cart h2 { margin-bottom: var(--space-2); font-size: var(--text-lg); line-height: 1.35; }
+.recommendations { padding: var(--space-4); }
+.recommendations h2 { margin-bottom: var(--space-2); font-size: var(--text-lg); line-height: 1.35; }
+.recommendations .line > span:first-child { font-size: var(--text-sm); }
 .cart-empty { color: var(--anchor-text-medium); }
 .cart hr { border: 0; border-top: 1px solid var(--anchor-border-low); margin: var(--space-3) 0; }
 .line, .row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
@@ -127,6 +131,7 @@ h1, h2, h3 { font-weight: 500; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; padding-bottom: calc(33vh + 20px); padding-bottom: calc(33dvh + 20px); }
   /* Cart pinned to the lower third of the screen; scrolls inside if it is long */
+  .side { position: static; }
   .cart {
     position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 20;
     height: 33vh; height: 33dvh; overflow-y: auto; overscroll-behavior: contain;

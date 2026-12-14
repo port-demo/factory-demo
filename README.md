@@ -14,6 +14,7 @@ structure to model.
 | `profile-service` | Identity | Mission Critical (tier 0) | the signed-in user, contact details and address (PII) |
 | `cart-service` | Commerce | Customer facing | the user's cart |
 | `pricing-service` | Commerce | Customer facing | line totals, shipping, the free-shipping tracker |
+| `recommendation-service` | Storefront | Customer facing | "You might also like" suggestions under the cart |
 | `catalog-service` | Storefront | Customer facing | products and categories |
 | `shop-web` | Storefront | Customer facing | the React UI in `src/` |
 
