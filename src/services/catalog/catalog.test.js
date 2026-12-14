@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, filterProducts, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,38 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('filterProducts matches the name in any letter case', () => {
+  const all = listProducts()
+  const names = filterProducts(all, 'BaG').map((p) => p.name)
+  assert.ok(names.length > 0)
+  for (const p of filterProducts(all, 'BaG')) {
+    assert.ok(`${p.name} ${p.category}`.toLowerCase().includes('bag'))
+  }
+  assert.deepEqual(filterProducts(all, 'canvas backpack').map((p) => p.id), [1])
+})
+
+test('filterProducts matches the category', () => {
+  const all = listProducts()
+  const audio = filterProducts(all, 'audio')
+  assert.ok(audio.length > 0)
+  assert.deepEqual(audio, all.filter((p) => p.category === 'Audio'))
+})
+
+test('filterProducts ignores leading and trailing spaces', () => {
+  const all = listProducts()
+  assert.deepEqual(filterProducts(all, '  mug  '), filterProducts(all, 'mug'))
+  assert.ok(filterProducts(all, '  mug  ').length > 0)
+})
+
+test('filterProducts returns every product for an empty or blank query', () => {
+  const all = listProducts()
+  assert.equal(filterProducts(all, '').length, 16)
+  assert.equal(filterProducts(all, '   ').length, 16)
+  assert.equal(filterProducts(all, undefined).length, 16)
+})
+
+test('filterProducts returns an empty list when nothing matches', () => {
+  assert.deepEqual(filterProducts(listProducts(), 'zzzxyz'), [])
 })
