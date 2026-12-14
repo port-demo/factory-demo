@@ -10,4 +10,4 @@ Suggests similar products for the product detail view.
 | Depends on | `catalog-service` (products, categories, prices) |
 | Consumed by | `shop-web` |
 | Data | None of its own. Computed on the fly from the catalog: no user data, no personalization, no tracking. |
-| Rules | Same category as the open product, never the product itself, closest price first, lower id on a tie, at most 3. An unknown id or a category with no other product gives an empty list. |
+| Rules | Never the product itself. Same-category products come first; if there are fewer than 3, the list is filled from other categories. Within each group: closest price first, lower id on a tie. At most 3. An unknown id gives an empty list. |

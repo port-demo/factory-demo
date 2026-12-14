@@ -6,11 +6,10 @@ import { pickSimilar } from './recommendations.js'
 
 const ids = (list) => list.map((p) => p.id)
 
-test('only products from the same category are recommended', () => {
+test('products from the same category come first', () => {
   // Home: Desk Lamp (4), Plant Pot (13), Throw Blanket (16)
   const similar = listSimilarProducts(4)
-  assert.ok(similar.length > 0)
-  for (const p of similar) assert.equal(p.category, 'Home')
+  assert.deepEqual(similar.slice(0, 2).map((p) => p.category), ['Home', 'Home'])
 })
 
 test('the open product never appears in its own recommendations', () => {
@@ -21,9 +20,9 @@ test('the open product never appears in its own recommendations', () => {
 
 test('products are ranked by closest price', () => {
   // Desk Lamp 34.00: Throw Blanket 42.00 (diff 8) is closer than Plant Pot 16.50 (diff 17.50)
-  assert.deepEqual(ids(listSimilarProducts(4)), [16, 13])
+  assert.deepEqual(ids(listSimilarProducts(4, 2)), [16, 13])
   // Throw Blanket 42.00: Desk Lamp (8) then Plant Pot (25.50)
-  assert.deepEqual(ids(listSimilarProducts(16)), [4, 13])
+  assert.deepEqual(ids(listSimilarProducts(16, 2)), [4, 13])
 })
 
 test('a price tie is broken by the lower id', () => {
@@ -47,9 +46,31 @@ test('the list is capped at 3 by default and honours an explicit limit', () => {
   assert.deepEqual(ids(listSimilarProducts(4, 1)), [16])
 })
 
-test('a product alone in its category has no recommendations', () => {
+test('a product alone in its category is still given 3 recommendations from other categories', () => {
   // Bags: Canvas Backpack is the only one
-  assert.deepEqual(listSimilarProducts(1), [])
+  const similar = listSimilarProducts(1)
+  assert.equal(similar.length, DEFAULT_LIMIT)
+  assert.ok(similar.every((p) => p.category !== 'Bags'))
+})
+
+test('every product gets a full list of recommendations', () => {
+  for (const p of listProducts()) assert.equal(listSimilarProducts(p.id).length, DEFAULT_LIMIT, `product ${p.id}`)
+})
+
+test('a short same-category list is filled from other categories, closest price first', () => {
+  const open = { id: 1, category: 'A', price: 10 }
+  const candidates = [
+    { id: 2, category: 'B', price: 10 },
+    { id: 3, category: 'A', price: 50 },
+    { id: 4, category: 'B', price: 11 },
+    { id: 5, category: 'C', price: 9.5 },
+  ]
+  // same category (3) first, then the other categories by price distance: 2 (0), 5 (0.5)
+  assert.deepEqual(ids(pickSimilar(open, candidates)), [3, 2, 5])
+})
+
+test('no other product in the catalog gives an empty list', () => {
+  assert.deepEqual(pickSimilar({ id: 1, category: 'A', price: 10 }, [{ id: 1, category: 'A', price: 10 }]), [])
 })
 
 test('an unknown id gives an empty list', () => {

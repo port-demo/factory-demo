@@ -275,7 +275,7 @@
         "port-shop-storefront"
       ],
       "properties": {
-        "description": "listSimilarProducts(productId, limit = 3): up to 3 products from the same category, closest price first. Computed from the catalog.",
+        "description": "listSimilarProducts(productId, limit = 3): up to 3 products, same category first then other categories, closest price first. Computed from the catalog.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
