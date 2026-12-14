@@ -4,7 +4,7 @@ import Label from '../design/Label.jsx'
 import ProductImage from './ProductImage.jsx'
 
 // One hue per category. Hues come from the design system's categorical palette.
-const CATEGORY_HUE = {
+export const CATEGORY_HUE = {
   Bags: 'purple',
   Drinkware: 'turquoise',
   Audio: 'ocean-blue',
@@ -16,7 +16,7 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
-export default function ProductGrid({ products, onAdd }) {
+export default function ProductGrid({ products, onAdd, onOpen }) {
   return (
     <section>
       <div className="section-head">
@@ -28,10 +28,16 @@ export default function ProductGrid({ products, onAdd }) {
           const hue = CATEGORY_HUE[p.category] ?? 'grey'
           return (
             <article className="ds-card card" key={p.id}>
-              <ProductImage product={p} />
+              <div className="card-image" onClick={() => onOpen(p.id)}>
+                <ProductImage product={p} />
+              </div>
               <div className="card-body">
                 <Label hue={hue}>{p.category}</Label>
-                <h3 title={p.name}>{p.name}</h3>
+                <h3 title={p.name}>
+                  <button type="button" className="link-button" onClick={() => onOpen(p.id)}>
+                    {p.name}
+                  </button>
+                </h3>
                 <p className="price">{money(p.price)}</p>
               </div>
               <Button variant="contained" onClick={() => onAdd(p.id)}>

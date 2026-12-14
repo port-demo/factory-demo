@@ -101,6 +101,22 @@ h1, h2, h3 { font-weight: 500; }
 .price { color: var(--anchor-text-medium); font-variant-numeric: tabular-nums; }
 .card .ds-button { margin-top: auto; width: 100%; }
 
+/* Opening a product: the card name is a text button, the photo is a mouse shortcut. */
+.card-image { cursor: pointer; }
+.link-button { all: unset; cursor: pointer; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.link-button:hover { text-decoration: underline; }
+.link-button:focus-visible { outline: 2px solid var(--anchor-border-high); outline-offset: 2px; }
+
+/* ---------- Product detail ---------- */
+
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); margin-top: var(--space-3); }
+.detail-body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.detail-body h2 { font-size: var(--text-2xl); line-height: 1.35; }
+.detail-body .ds-button { margin-top: var(--space-2); }
+.similar { margin-top: var(--space-6); }
+.similar h2 { font-size: var(--text-lg); line-height: 1.35; margin-bottom: var(--space-3); }
+.similar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+
 /* ---------- Cart ---------- */
 
 .cart { padding: var(--space-4); position: sticky; top: 72px; }
@@ -142,4 +158,6 @@ h1, h2, h3 { font-weight: 500; }
   .user-name { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .card { padding: var(--space-3); }
+  .detail { grid-template-columns: 1fr; }
+  .similar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 }
