@@ -11,7 +11,7 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, recommendations = [], onAdd }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
@@ -47,6 +47,21 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {recommendations.length > 0 && (
+        <section className="recommendations" aria-label="You might also like">
+          <h3>You might also like</h3>
+          {recommendations.map((product) => (
+            <div className="line" key={product.id}>
+              <span>
+                {product.name} <span className="price">{money(product.price)}</span>
+              </span>
+              <Button size="small" aria-label={`Add ${product.name} to cart`} onClick={() => onAdd(product.id)}>
+                Add
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
