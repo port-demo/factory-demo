@@ -84,6 +84,16 @@ h1, h2, h3 { font-weight: 500; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-3); }
 .section-head h2 { font-size: var(--text-2xl); line-height: 1.35; }
 .section-head p { color: var(--anchor-text-medium); font-size: var(--text-xs); }
+.section-tools { display: flex; align-items: center; gap: var(--space-3); }
+.search-input {
+  width: 200px; max-width: 100%; padding: var(--space-1) var(--space-3); font: inherit; font-size: var(--text-sm);
+  color: var(--anchor-text-high); background: var(--anchor-background-primary);
+  border: 1px solid var(--anchor-border-medium); border-radius: var(--radius-sm);
+}
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-8) var(--space-4);
+  color: var(--anchor-text-medium); border: 1px dashed var(--anchor-border-low); border-radius: var(--radius);
+}
 
 /* ---------- Products ---------- */
 
