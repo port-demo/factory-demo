@@ -1,4 +1,4 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, itemCountLabel } from '../services/cart/index.js'
 import {
   lineItems,
   subtotal,
@@ -49,6 +49,7 @@ export default function Cart({ cart, setCart }) {
         </div>
       )}
       <hr />
+      <div className="row"><span>Items</span><span>{itemCountLabel(cart)}</span></div>
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
       <div className="row total"><span>Total</span><span>{money(total(cart))}</span></div>

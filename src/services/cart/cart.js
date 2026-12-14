@@ -29,3 +29,9 @@ export function setQty(cart, productId, qty) {
 }
 
 export const itemCount = (cart) => cart.reduce((n, l) => n + l.qty, 0)
+
+// "1 item", "3 items", "0 items".
+export const itemCountLabel = (cart) => {
+  const n = itemCount(cart)
+  return `${n} ${n === 1 ? 'item' : 'items'}`
+}
