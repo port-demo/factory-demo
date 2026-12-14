@@ -1,4 +1,4 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, addToCart } from '../services/cart/index.js'
 import {
   lineItems,
   subtotal,
@@ -8,10 +8,21 @@ import {
   freeShippingProgress,
   FREE_SHIPPING_THRESHOLD,
 } from '../services/pricing/index.js'
+import { recommend } from '../services/recommendation/index.js'
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 
-export default function Cart({ cart, setCart }) {
+// A failing recommendation must never break the cart panel.
+function safeRecommend(userId, cart) {
+  try {
+    return recommend(userId, cart)
+  } catch {
+    return []
+  }
+}
+
+export default function Cart({ cart, setCart, userId }) {
+  const recommendations = safeRecommend(userId, cart)
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
@@ -47,6 +58,21 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {recommendations.length > 0 && (
+        <section className="recommendations" aria-label="Recommended for you">
+          <h3>Recommended for you</h3>
+          {recommendations.map((product) => (
+            <div className="line" key={product.id}>
+              <span>
+                {product.name} <span className="price">{money(product.price)}</span>
+              </span>
+              <Button size="small" aria-label={`Add ${product.name}`} onClick={() => setCart(addToCart(cart, product.id))}>
+                Add
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
