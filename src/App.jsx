@@ -43,6 +43,11 @@ export default function App() {
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
         <Cart cart={cart} setCart={setCart} />
       </main>
+      <footer className="footer">
+        <a className="footer-link" href="https://www.port.io/support" target="_blank" rel="noopener noreferrer">
+          Need help?
+        </a>
+      </footer>
     </div>
   )
 }
