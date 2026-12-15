@@ -4,4 +4,6 @@ export const user = {
   name: 'Alex Rivera',
   email: 'alex@example.com',
   address: '42 Market St, Springfield',
+  // Non-PII shopping preferences, usable for personalization.
+  preferredCategories: ['Audio', 'Tech'],
 }
