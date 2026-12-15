@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Port Shop</title>
+    <!-- DM Sans (UI) and DM Mono (code), the Port design system fonts. Absolute https URLs, so they work under any Pages sub-path. -->
+    <!-- Sets the theme before first paint. Same rules as src/services/theme: saved choice, then device setting. -->
+    <script>
+      (function () {
+        var theme
+        try { theme = localStorage.getItem('port-shop-theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/factory-demo/pr-44/assets/index-C0KtZPjF.js"></script>
+    <link rel="stylesheet" crossorigin href="/factory-demo/pr-44/assets/index-C6-ge9Ut.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
