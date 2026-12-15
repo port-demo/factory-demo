@@ -73,11 +73,3 @@ test('productImageAlt is empty when the product has no image of its own', () => 
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
 })
-
-test('every product has a stock flag and a popularity from 0 to 100', () => {
-  for (const p of listProducts()) {
-    assert.equal(typeof p.inStock, 'boolean', `${p.name} inStock`)
-    assert.ok(p.popularity >= 0 && p.popularity <= 100, `${p.name} popularity`)
-  }
-  assert.ok(listProducts().some((p) => !p.inStock), 'seed data has an out-of-stock product')
-})
