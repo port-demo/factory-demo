@@ -1,4 +1,5 @@
 // 16 hardcoded products. Prices are in dollars.
+// inStock: false keeps a product out of recommendations. A missing inStock means in stock.
 // image: path relative to the site root (resolve it with the app's base URL), a 600x450 JPEG in public/images/products/.
 // imageAlt: describes the photo. credit: who took it and under which licence (full list: public/images/CREDITS.md).
 const UNSPLASH_LICENSE = 'Unsplash License'
@@ -61,6 +62,7 @@ export const products = [
   },
   {
     id: 10, name: 'Sunglasses', price: 46.0, category: 'Accessories',
+    inStock: false,
     image: 'images/products/sunglasses.jpg',
     imageAlt: 'Black-framed sunglasses with grey gradient lenses on a white surface',
     credit: unsplash('Kiran CK', 'https://unsplash.com/@kiranck123', 'https://unsplash.com/photos/black-framed-sunglasses-on-white-surface-lSl94SZHRgA'),
@@ -97,6 +99,7 @@ export const products = [
   },
   {
     id: 16, name: 'Throw Blanket', price: 42.0, category: 'Home',
+    inStock: false,
     image: 'images/products/throw-blanket.jpg',
     imageAlt: 'Cream armchair with a white fringed throw blanket draped over one arm',
     credit: unsplash('Costa Live', 'https://unsplash.com/@vendedorescostalive', 'https://unsplash.com/photos/a-cozy-armchair-with-a-white-blanket-draped-over-it-G3ljETYuoo8'),
