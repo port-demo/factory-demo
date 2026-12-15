@@ -6,6 +6,8 @@ export const PLACEHOLDER_IMAGE = 'images/products/placeholder.svg'
 
 export const listProducts = () => products
 export const getProduct = (id) => products.find((p) => p.id === id)
+export const listPopularProducts = (limit = products.length) =>
+  [...products].sort((a, b) => a.popularity - b.popularity).slice(0, limit)
 export const listCategories = () => [...new Set(products.map((p) => p.category))]
 export const productImage = (product) => product?.image || PLACEHOLDER_IMAGE
 export const productImageAlt = (product) => (product?.image && product.imageAlt) || ''
