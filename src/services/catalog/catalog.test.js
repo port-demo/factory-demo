@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, listPopularProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -20,6 +20,18 @@ test('lists the 16 products, each with a name, price and category', () => {
 test('product ids are unique', () => {
   const ids = listProducts().map((p) => p.id)
   assert.equal(new Set(ids).size, ids.length)
+})
+
+test('every product has a unique popularity rank from 1 to 16', () => {
+  const ranks = listProducts().map((p) => p.popularity).sort((a, b) => a - b)
+  assert.deepEqual(ranks, Array.from({ length: 16 }, (_, i) => i + 1))
+})
+
+test('listPopularProducts returns products from most to least popular, up to the limit', () => {
+  const top = listPopularProducts(4)
+  assert.equal(top.length, 4)
+  assert.deepEqual(top.map((p) => p.popularity), [1, 2, 3, 4])
+  assert.equal(listPopularProducts().length, 16)
 })
 
 test('getProduct finds by id and returns undefined for an unknown id', () => {

@@ -1,10 +1,11 @@
-// 16 hardcoded products. Prices are in dollars.
+// 16 hardcoded products. Prices are in dollars. `popularity` is a fixed rank (1 = most popular), set from POPULAR_ORDER below:
+// the shop has no sales data, so the ranking is curated here.
 // image: path relative to the site root (resolve it with the app's base URL), a 600x450 JPEG in public/images/products/.
 // imageAlt: describes the photo. credit: who took it and under which licence (full list: public/images/CREDITS.md).
 const UNSPLASH_LICENSE = 'Unsplash License'
 const unsplash = (author, authorUrl, sourceUrl) => ({ author, authorUrl, sourceUrl, license: UNSPLASH_LICENSE })
 
-export const products = [
+const baseProducts = [
   {
     id: 1, name: 'Canvas Backpack', price: 54.0, category: 'Bags',
     image: 'images/products/canvas-backpack.jpg',
@@ -102,3 +103,8 @@ export const products = [
     credit: unsplash('Costa Live', 'https://unsplash.com/@vendedorescostalive', 'https://unsplash.com/photos/a-cozy-armchair-with-a-white-blanket-draped-over-it-G3ljETYuoo8'),
   },
 ]
+
+// Product ids from most to least popular.
+const POPULAR_ORDER = [3, 1, 2, 6, 14, 11, 5, 8, 4, 12, 7, 9, 10, 13, 15, 16]
+
+export const products = baseProducts.map((p) => ({ ...p, popularity: POPULAR_ORDER.indexOf(p.id) + 1 }))
