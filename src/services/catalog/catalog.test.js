@@ -17,6 +17,12 @@ test('lists the 16 products, each with a name, price and category', () => {
   }
 })
 
+test('every product has an inStock flag, and some are out of stock', () => {
+  const all = listProducts()
+  for (const p of all) assert.equal(typeof p.inStock, 'boolean', p.name)
+  assert.ok(all.some((p) => p.inStock) && all.some((p) => !p.inStock))
+})
+
 test('product ids are unique', () => {
   const ids = listProducts().map((p) => p.id)
   assert.equal(new Set(ids).size, ids.length)
