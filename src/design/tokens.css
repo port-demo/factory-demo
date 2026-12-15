@@ -1,5 +1,5 @@
 /* Port Shop design tokens.
-   A trimmed copy of the Port design system ("Anchor"): light theme, semantic names kept 1:1
+   A trimmed copy of the Port design system ("Anchor"): light theme plus a dark theme under [data-theme='dark'], semantic names kept 1:1
    (--anchor-*) so components can be swapped for the real ones later. Use the semantic tokens,
    never the raw --color-* values, in components. Fonts are loaded from Google Fonts in index.html. */
 :root {
@@ -100,4 +100,45 @@
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
+}
+
+/* Dark theme: overrides only the colour tokens. Set by services/theme on the root element. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-black-5: rgba(255, 255, 255, 0.06);
+  --color-gray-400: #2e3338;
+  --color-gray-500: #444a50;
+  --color-gray-800: #8b9298;
+  --color-gray-1000: #c4c9ce;
+  --color-light-200: #0f1214;
+  --color-light-300: #272c31;
+  --color-light-800-5: rgba(255, 255, 255, 0.06);
+  --color-light-800-10: rgba(255, 255, 255, 0.12);
+
+  --anchor-text-low: rgba(255, 255, 255, 0.35);
+  --anchor-text-medium: rgba(255, 255, 255, 0.68);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  --anchor-background-primary: #181c20;
+
+  /* The primary action is white on dark, so it keeps its contrast; the focus ring follows it. */
+  --anchor-primary: #ffffff;
+
+  --anchor-alert: #ff6b6b;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  --anchor-purple-high: #c5c8ff;
+  --anchor-ocean-blue-high: #a9c4f7;
+  --anchor-blue-high: #b4b5ff;
+  --anchor-turquoise-high: #7fe3ea;
+  --anchor-green-high: #8fe390;
+  --anchor-lime-high: #d3e88f;
+  --anchor-yellow-high: #f5d77a;
+  --anchor-orange-high: #ffc590;
+  --anchor-brown-high: #e8b9a0;
+  --anchor-red-high: #ffb3a3;
+  --anchor-pink-high: #ffa8d8;
 }
