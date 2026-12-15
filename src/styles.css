@@ -116,6 +116,18 @@ h1, h2, h3 { font-weight: 500; }
 .row { color: var(--anchor-text-medium); }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
+/* Recommendations */
+.recommendations-title { font-size: var(--text-sm); margin-bottom: var(--space-2); }
+.recommendations-items { list-style: none; margin: 0; padding: 0; }
+.recommendation { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
+.recommendation .product-img.thumb { flex: none; width: 48px; height: 36px; }
+.recommendation-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.recommendation-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.recommendations-list { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--anchor-border-low); }
+.recommendations-row { margin-bottom: var(--space-4); }
+.recommendations-row .recommendations-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.recommendations-row .recommendation { padding: var(--space-2); border: 1px solid var(--anchor-border-low); border-radius: var(--radius); background: var(--anchor-background-primary); }
+
 /* Free-shipping tracker */
 .shipping-tracker { margin-top: var(--space-3); }
 .shipping-tracker-text { margin-bottom: 6px; font-size: var(--text-xs); font-weight: 500; color: var(--anchor-text-medium); }
