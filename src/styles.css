@@ -101,6 +101,15 @@ h1, h2, h3 { font-weight: 500; }
 .price { color: var(--anchor-text-medium); font-variant-numeric: tabular-nums; }
 .card .ds-button { margin-top: auto; width: 100%; }
 
+/* ---------- Recommendations ---------- */
+
+.shop-main { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.recs .section-head { align-items: center; }
+.recs-note { margin-bottom: var(--space-3); color: var(--anchor-text-medium); font-size: var(--text-xs); }
+.recs-list h3 { margin-bottom: var(--space-1); font-size: var(--text-base); }
+.recs-price { display: block; color: var(--anchor-text-medium); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.recs-list .line > span:last-child { font-variant-numeric: normal; }
+
 /* ---------- Cart ---------- */
 
 .cart { padding: var(--space-4); position: sticky; top: 72px; }
