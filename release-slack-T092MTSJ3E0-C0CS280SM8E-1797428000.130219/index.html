@@ -11,8 +11,26 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1797428000.130219/assets/index-BryXnapy.js"></script>
-    <link rel="stylesheet" crossorigin href="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1797428000.130219/assets/index-D9kGaELT.css">
+    <!-- Applies the saved (or device) theme before first paint, so dark mode never flashes light. Key matches THEME_KEY in src/design/theme.js. -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          var saved = localStorage.getItem('shop-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        if (!theme) {
+          try {
+            theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          } catch (e) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <script type="module" crossorigin src="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1797428000.130219/assets/index-v-zUpq9Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1797428000.130219/assets/index-BfnQDHvm.css">
   </head>
   <body>
     <div id="root"></div>
