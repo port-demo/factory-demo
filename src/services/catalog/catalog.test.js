@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, recommendProducts, RECOMMENDATION_LIMIT, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,29 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('recommendProducts picks products from the same categories as the cart', () => {
+  const recs = recommendProducts([6]) // Ceramic Mug, Drinkware
+  assert.deepEqual(recs.map((p) => p.id), [2])
+  const multi = recommendProducts([6, 5]) // Drinkware + Stationery
+  assert.deepEqual(multi.map((p) => p.id), [2, 15])
+})
+
+test('recommendProducts never returns a product already in the cart', () => {
+  const ids = [4, 13]
+  for (const p of recommendProducts(ids)) assert.ok(!ids.includes(p.id))
+  assert.deepEqual(recommendProducts([2, 6]), [])
+})
+
+test('recommendProducts is capped at 3 by default and honours a custom limit', () => {
+  assert.equal(RECOMMENDATION_LIMIT, 3)
+  assert.deepEqual(recommendProducts([4, 7]).map((p) => p.id), [12, 13, 16]) // Home + Apparel, catalog order
+  assert.equal(recommendProducts([4], 1).length, 1)
+  assert.deepEqual(recommendProducts([4], 0), [])
+})
+
+test('recommendProducts returns nothing for an empty cart or unknown ids', () => {
+  assert.deepEqual(recommendProducts([]), [])
+  assert.deepEqual(recommendProducts([999]), [])
 })
