@@ -65,7 +65,7 @@ h1, h2, h3 { font-weight: 500; }
   display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
   background: var(--anchor-purple-low); color: var(--anchor-purple-high); font-size: var(--text-xs); font-weight: 500;
 }
-.cart-link { text-decoration: none; }
+.cart-link, .about-link { text-decoration: none; }
 .counter {
   display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
   border-radius: var(--radius-full); background: var(--anchor-background-dim2); font-size: var(--text-xs); font-variant-numeric: tabular-nums;
@@ -121,6 +121,19 @@ h1, h2, h3 { font-weight: 500; }
 .shipping-tracker-text { margin-bottom: 6px; font-size: var(--text-xs); font-weight: 500; color: var(--anchor-text-medium); }
 .shipping-tracker.unlocked .shipping-tracker-text { color: var(--anchor-green-high); }
 @media (prefers-reduced-motion: reduce) { .ds-progress-fill, .ds-button, .card { transition: none; } .ds-button:active { transform: none; } }
+
+/* ---------- About ---------- */
+
+.about-layout { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.about { display: flex; flex-direction: column; gap: var(--space-3); }
+.about-note { color: var(--anchor-text-medium); font-size: var(--text-xs); }
+.about-section { padding: var(--space-4); }
+.about-section h3 { margin-bottom: var(--space-2); font-size: var(--text-lg); }
+.about-section p { color: var(--anchor-text-medium); }
+.about-contact { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin: 0; }
+.about-contact dt { font-weight: 500; }
+.about-contact dd { margin: 0; color: var(--anchor-text-medium); }
+.about-back { align-self: flex-start; color: var(--anchor-text-high); font-weight: 500; }
 
 /* ---------- Tablet and phone ---------- */
 
