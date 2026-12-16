@@ -100,4 +100,49 @@
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
+
+  color-scheme: light;
+}
+
+/* Dark theme: the same semantic tokens, set by data-theme="dark" on <html> (see index.html and App.jsx).
+   Components never change: they only use the semantic tokens. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --anchor-text-low: rgba(255, 255, 255, 0.3);
+  --anchor-text-medium: rgba(255, 255, 255, 0.65);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9); /* text on the (now white) primary button */
+
+  --anchor-border-low: #2c2c2c;
+  --anchor-border-medium: #3f3f3f;
+  --anchor-border-high: #7d7d7d;
+
+  --anchor-background-primary: #1a1a1a;
+  --anchor-background-dim: #0f0f0f;
+  --anchor-background-dim2: #2a2a2a;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.06);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.12);
+
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #b0b0b0;
+
+  --anchor-alert: #ff6b6b;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  --anchor-purple-high: #b9b1ff;
+  --anchor-ocean-blue-high: #9dbaf5;
+  --anchor-blue-high: #9fa0ff;
+  --anchor-turquoise-high: #5fd9e0;
+  --anchor-green-high: #6fdc7a;
+  --anchor-lime-high: #c9e56a;
+  --anchor-yellow-high: #f2cf6a;
+  --anchor-orange-high: #ffb470;
+  --anchor-brown-high: #e2a583;
+  --anchor-red-high: #ff9a85;
+  --anchor-pink-high: #ff8fcf;
+  --anchor-grey-high: #b5b5b5;
 }
