@@ -1,4 +1,5 @@
 // 16 hardcoded products. Prices are in dollars.
+// inStock: optional; set it to false to mark a product out of stock (missing means in stock).
 // image: path relative to the site root (resolve it with the app's base URL), a 600x450 JPEG in public/images/products/.
 // imageAlt: describes the photo. credit: who took it and under which licence (full list: public/images/CREDITS.md).
 const UNSPLASH_LICENSE = 'Unsplash License'
