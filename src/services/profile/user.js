@@ -4,4 +4,8 @@ export const user = {
   name: 'Alex Rivera',
   email: 'alex@example.com',
   address: '42 Market St, Springfield',
+  // Saved shopping preferences. Not PII. Seed data: there is no edit screen yet.
+  preferences: {
+    categories: ['Audio', 'Tech'],
+  },
 }
