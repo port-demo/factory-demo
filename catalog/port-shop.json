@@ -147,6 +147,36 @@
     },
     {
       "blueprint": "service",
+      "identifier": "port-shop-recommendations-service",
+      "title": "recommendations-service",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "low",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/recommendations"
+      },
+      "readme_from": "src/services/recommendations/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-catalog-service"
+        ],
+        "provides_api": [
+          "port-shop-recommendations-api"
+        ],
+        "consumes_api": [
+          "port-shop-catalog-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
       "identifier": "port-shop-shop-web",
       "title": "shop-web",
       "team": [
@@ -167,14 +197,16 @@
           "port-shop-profile-service",
           "port-shop-catalog-service",
           "port-shop-cart-service",
-          "port-shop-pricing-service"
+          "port-shop-pricing-service",
+          "port-shop-recommendations-service"
         ],
         "provides_api": [],
         "consumes_api": [
           "port-shop-profile-api",
           "port-shop-catalog-api",
           "port-shop-cart-api",
-          "port-shop-pricing-api"
+          "port-shop-pricing-api",
+          "port-shop-recommendations-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -201,7 +233,7 @@
         "port-shop-storefront"
       ],
       "properties": {
-        "description": "listProducts(), getProduct(id), listCategories(): what the shop sells and what it costs.",
+        "description": "listProducts(), getProduct(id), listCategories(), listPopularProducts(): what the shop sells and what it costs.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
@@ -230,6 +262,20 @@
       ],
       "properties": {
         "description": "lineItems, subtotal, shipping, total, freeShippingProgress, money: turns a cart into money. Flat $7.99 shipping, free at $75.00.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-recommendations-api",
+      "title": "recommendations-service API",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "description": "recommend(cart, limit = 3): up to 3 products for the cart panel, from the categories of the cart lines and then the most popular products, never a product already in the cart. Uses no profile data.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
