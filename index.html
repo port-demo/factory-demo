@@ -11,6 +11,24 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap"
       rel="stylesheet"
     />
+    <!-- Set the saved or device theme before first paint, so there is no flash. Mirrors src/theme.js. -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          var saved = localStorage.getItem('port-shop-theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+        } catch (e) {}
+        if (!theme) {
+          try {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          } catch (e) {
+            theme = 'light';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -66,6 +66,7 @@ h1, h2, h3 { font-weight: 500; }
   background: var(--anchor-purple-low); color: var(--anchor-purple-high); font-size: var(--text-xs); font-weight: 500;
 }
 .cart-link { text-decoration: none; }
+.theme-toggle[aria-pressed='true'] { background: var(--anchor-background-item-pressed); border-color: var(--anchor-border-high); }
 .counter {
   display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px;
   border-radius: var(--radius-full); background: var(--anchor-background-dim2); font-size: var(--text-xs); font-variant-numeric: tabular-nums;
