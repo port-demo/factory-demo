@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, getRecommendations, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,35 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('every product has a description', () => {
+  for (const p of listProducts()) assert.ok(p.description && p.description.trim().length > 20, `${p.name} has no description`)
+})
+
+test('getRecommendations gives at least 3 products for every product, never the product itself', () => {
+  for (const p of listProducts()) {
+    const recs = getRecommendations(p.id)
+    assert.ok(recs.length >= 3, `${p.name} has ${recs.length} recommendations`)
+    assert.ok(!recs.some((r) => r.id === p.id), `${p.name} recommends itself`)
+    assert.equal(new Set(recs.map((r) => r.id)).size, recs.length, `${p.name} has duplicate recommendations`)
+  }
+})
+
+test('getRecommendations lists same-category products before other categories', () => {
+  const recs = getRecommendations(6) // Ceramic Mug: Drinkware, one other Drinkware product
+  assert.equal(recs[0].id, 2)
+  assert.ok(recs.slice(1).every((r) => r.category !== 'Drinkware'))
+  const home = getRecommendations(4) // Desk Lamp: two other Home products
+  assert.deepEqual(home.slice(0, 2).map((r) => r.category), ['Home', 'Home'])
+  assert.notEqual(home[2].category, 'Home')
+})
+
+test('getRecommendations returns every same-category product, even above the minimum', () => {
+  const recs = getRecommendations(4, 1)
+  assert.deepEqual(recs.map((r) => r.id), [13, 16])
+})
+
+test('getRecommendations is empty for an unknown product', () => {
+  assert.deepEqual(getRecommendations(999), [])
 })
