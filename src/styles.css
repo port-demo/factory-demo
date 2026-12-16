@@ -101,6 +101,31 @@ h1, h2, h3 { font-weight: 500; }
 .price { color: var(--anchor-text-medium); font-variant-numeric: tabular-nums; }
 .card .ds-button { margin-top: auto; width: 100%; }
 
+/* ---------- Wishlist ---------- */
+
+.card-media { position: relative; }
+.star-toggle {
+  position: absolute; top: var(--space-2); right: var(--space-2);
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--anchor-border-low); border-radius: var(--radius-full);
+  background: var(--anchor-background-primary); color: var(--anchor-text-medium); cursor: pointer;
+  transition: border-color var(--duration) var(--ease-out), color var(--duration) var(--ease-out);
+}
+.star-toggle:hover { border-color: var(--anchor-border-high); color: var(--anchor-text-high); }
+.star-toggle:focus-visible { outline: 2px solid var(--anchor-text-high); outline-offset: 2px; }
+.star-toggle.starred { color: var(--anchor-text-high); border-color: var(--anchor-border-high); }
+
+.catalog-column { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+.wishlist-empty { color: var(--anchor-text-medium); }
+.wishlist-list { list-style: none; margin: 0; padding: var(--space-2) var(--space-4); }
+.wishlist-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.wishlist-row + .wishlist-row { border-top: 1px solid var(--anchor-border-low); }
+.wishlist-row .line-name { flex: 1; min-width: 0; }
+.wishlist-name { display: flex; flex-direction: column; min-width: 0; }
+.wishlist-actions { display: inline-flex; gap: var(--space-2); flex: none; }
+.wishlist-row.unavailable .line-name { opacity: 0.5; }
+.wishlist-row.unavailable .wishlist-name { color: var(--anchor-text-medium); }
+
 /* ---------- Cart ---------- */
 
 .cart { padding: var(--space-4); position: sticky; top: 72px; }
@@ -142,4 +167,5 @@ h1, h2, h3 { font-weight: 500; }
   .user-name { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .card { padding: var(--space-3); }
+  .wishlist-row { flex-wrap: wrap; }
 }
