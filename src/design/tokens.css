@@ -1,5 +1,6 @@
 /* Port Shop design tokens.
-   A trimmed copy of the Port design system ("Anchor"): light theme, semantic names kept 1:1
+   A trimmed copy of the Port design system ("Anchor"): light theme (default) and a dark theme
+   under :root[data-theme='dark'] (set by design/theme.js and the inline script in index.html), semantic names kept 1:1
    (--anchor-*) so components can be swapped for the real ones later. Use the semantic tokens,
    never the raw --color-* values, in components. Fonts are loaded from Google Fonts in index.html. */
 :root {
@@ -100,4 +101,68 @@
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
+}
+
+/* Dark theme: overrides only the semantic tokens. Text, borders and controls meet WCAG AA
+   (4.5:1 text, 3:1 controls and borders) against the surfaces they sit on. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Text */
+  --anchor-text-low: rgba(255, 255, 255, 0.4);
+  --anchor-text-medium: rgba(255, 255, 255, 0.7);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  /* Border */
+  --anchor-border-low: #3a3f45;
+  --anchor-border-medium: #80868d;
+  --anchor-border-high: #9aa0a6;
+
+  /* Surfaces */
+  --anchor-background-primary: #1b1e22;
+  --anchor-background-dim: #121417;
+  --anchor-background-dim2: #2b3036;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.14);
+
+  /* Primary action is white on dark */
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #b0b0b0;
+
+  /* Status */
+  --anchor-alert: #ff6b6b;
+  --anchor-success: #4fcd44;
+  --anchor-warning: #f6c23c;
+  --anchor-running: #29c7d1;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  /* Categorical pairs */
+  --anchor-purple-low: rgba(134, 141, 255, 0.22);
+  --anchor-purple-high: #c4c8ff;
+  --anchor-ocean-blue-low: rgba(68, 124, 234, 0.25);
+  --anchor-ocean-blue-high: #b5cdfa;
+  --anchor-blue-low: rgba(60, 179, 246, 0.22);
+  --anchor-blue-high: #a9ddfb;
+  --anchor-turquoise-low: rgba(41, 199, 209, 0.2);
+  --anchor-turquoise-high: #7fe3ea;
+  --anchor-green-low: rgba(79, 205, 68, 0.2);
+  --anchor-green-high: #8ee585;
+  --anchor-lime-low: rgba(184, 220, 75, 0.2);
+  --anchor-lime-high: #d3eb86;
+  --anchor-yellow-low: rgba(246, 194, 60, 0.2);
+  --anchor-yellow-high: #f8d77f;
+  --anchor-orange-low: rgba(255, 154, 61, 0.22);
+  --anchor-orange-high: #ffc596;
+  --anchor-brown-low: rgba(200, 126, 89, 0.25);
+  --anchor-brown-high: #e8bba4;
+  --anchor-red-low: rgba(255, 111, 85, 0.22);
+  --anchor-red-high: #ffb3a3;
+  --anchor-pink-low: rgba(250, 37, 165, 0.22);
+  --anchor-pink-high: #fda6d8;
+  --anchor-grey-low: rgba(199, 199, 199, 0.18);
+  --anchor-grey-high: #c7c7c7;
 }
