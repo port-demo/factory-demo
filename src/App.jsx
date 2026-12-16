@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { listProducts } from './services/catalog/index.js'
-import { getCurrentUser } from './services/profile/index.js'
+import { getCurrentUser, loadTheme, saveTheme, toggleTheme } from './services/profile/index.js'
 import { loadCart, addToCart, itemCount } from './services/cart/index.js'
 import { FREE_SHIPPING_THRESHOLD, money } from './services/pricing/index.js'
 import PortGlyph from './design/PortGlyph.jsx'
 import Button from './design/Button.jsx'
+import ThemeToggle from './design/ThemeToggle.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
@@ -13,6 +14,17 @@ export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
   const count = itemCount(cart)
+  const [theme, setTheme] = useState(loadTheme)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+
+  const onToggleTheme = () => {
+    const next = toggleTheme(theme)
+    saveTheme(next)
+    setTheme(next)
+  }
 
   return (
     <div className="app">
@@ -29,6 +41,7 @@ export default function App() {
             <span className="avatar" aria-hidden="true">{user.name[0]}</span>
             <span className="user-name">{user.name}</span>
           </span>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <a className="cart-link" href="#cart">
             <Button size="small">
               Cart <span className="counter">{count}</span>
