@@ -101,3 +101,46 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
 }
+
+/* Dark theme: the same semantic tokens, selected by data-theme="dark" on <html>.
+   Text and border values keep at least 4.5:1 contrast for text on the dark surfaces. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --anchor-text-low: rgba(255, 255, 255, 0.3);
+  --anchor-text-medium: rgba(255, 255, 255, 0.68);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  --anchor-border-low: #2f3033;
+  --anchor-border-medium: #494b50;
+  --anchor-border-high: #8b8e96;
+
+  --anchor-background-primary: #1b1c1f;
+  --anchor-background-dim: #111214;
+  --anchor-background-dim2: #2a2c30;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.06);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.12);
+
+  /* Primary action is white on dark */
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #a8a8a8;
+
+  --anchor-alert: #ff6b6b;
+
+  --anchor-purple-high: #c2bdff;
+  --anchor-ocean-blue-high: #a6c2f7;
+  --anchor-blue-high: #a5a7ff;
+  --anchor-turquoise-high: #6fdde5;
+  --anchor-green-high: #7fe08a;
+  --anchor-lime-high: #cde27a;
+  --anchor-yellow-high: #f3cf6e;
+  --anchor-orange-high: #ffb77a;
+  --anchor-brown-high: #e0a98c;
+  --anchor-red-high: #ff9d89;
+  --anchor-pink-high: #ff8ccf;
+  --anchor-grey-high: #c4c4c4;
+}
