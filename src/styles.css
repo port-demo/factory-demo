@@ -60,6 +60,7 @@ h1, h2, h3 { font-weight: 500; }
 .brand { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .brand h1 { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-lg); }
 .header-actions { display: flex; align-items: center; gap: var(--space-3); }
+.header-date { color: var(--anchor-text-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .user-chip { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--anchor-text-medium); white-space: nowrap; }
 .avatar {
   display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
@@ -140,6 +141,7 @@ h1, h2, h3 { font-weight: 500; }
   .header { flex-wrap: wrap; height: auto; min-height: 56px; padding-top: var(--space-2); padding-bottom: var(--space-2); row-gap: var(--space-1); }
   .brand { gap: var(--space-2); }
   .user-name { display: none; }
+  .header-date { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   .card { padding: var(--space-3); }
 }
