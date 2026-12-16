@@ -147,6 +147,36 @@
     },
     {
       "blueprint": "service",
+      "identifier": "port-shop-wishlist-service",
+      "title": "wishlist-service",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "low",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/wishlist"
+      },
+      "readme_from": "src/services/wishlist/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-catalog-service"
+        ],
+        "provides_api": [
+          "port-shop-wishlist-api"
+        ],
+        "consumes_api": [
+          "port-shop-catalog-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
       "identifier": "port-shop-shop-web",
       "title": "shop-web",
       "team": [
@@ -167,14 +197,16 @@
           "port-shop-profile-service",
           "port-shop-catalog-service",
           "port-shop-cart-service",
-          "port-shop-pricing-service"
+          "port-shop-pricing-service",
+          "port-shop-wishlist-service"
         ],
         "provides_api": [],
         "consumes_api": [
           "port-shop-profile-api",
           "port-shop-catalog-api",
           "port-shop-cart-api",
-          "port-shop-pricing-api"
+          "port-shop-pricing-api",
+          "port-shop-wishlist-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -201,7 +233,7 @@
         "port-shop-storefront"
       ],
       "properties": {
-        "description": "listProducts(), getProduct(id), listCategories(): what the shop sells and what it costs.",
+        "description": "listProducts(), getProduct(id), isAvailable(id), listCategories(): what the shop sells, what it costs and whether it can be bought.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
@@ -230,6 +262,20 @@
       ],
       "properties": {
         "description": "lineItems, subtotal, shipping, total, freeShippingProgress, money: turns a cart into money. Flat $7.99 shipping, free at $75.00.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-wishlist-api",
+      "title": "wishlist-service API",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "description": "loadWishlist(), saveWishlist(ids), toggleWishlist(ids, productId), removeFromWishlist(ids, productId), isWishlisted(ids, productId), wishlistItems(ids): the shopper's starred product ids, kept in this browser. Never stores prices or personal data.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
