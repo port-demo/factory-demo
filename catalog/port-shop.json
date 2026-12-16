@@ -201,7 +201,7 @@
         "port-shop-storefront"
       ],
       "properties": {
-        "description": "listProducts(), getProduct(id), listCategories(): what the shop sells and what it costs.",
+        "description": "listProducts(), getProduct(id), listCategories(), recommendProducts(cartProductIds, limit): what the shop sells and what it costs.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false

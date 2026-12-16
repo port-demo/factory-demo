@@ -1,4 +1,5 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, addToCart } from '../services/cart/index.js'
+import { recommendProducts } from '../services/catalog/index.js'
 import {
   lineItems,
   subtotal,
@@ -15,6 +16,7 @@ import ProductImage from './ProductImage.jsx'
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
+  const recommendations = recommendProducts(cart.map((l) => l.productId))
 
   return (
     <aside className="ds-card cart" id="cart">
@@ -38,6 +40,22 @@ export default function Cart({ cart, setCart }) {
           <span>{money(lineTotal)}</span>
         </div>
       ))}
+      {recommendations.length > 0 && (
+        <section className="recommendations" aria-label="You might also like">
+          <h3>You might also like</h3>
+          {recommendations.map((product) => (
+            <div className="line" key={product.id}>
+              <span className="line-name">
+                <ProductImage product={product} className="thumb" />
+                <span>{product.name}</span>
+              </span>
+              <Button size="small" aria-label={`Add ${product.name} to cart`} onClick={() => setCart((c) => addToCart(c, product.id))}>
+                Add · {money(product.price)}
+              </Button>
+            </div>
+          ))}
+        </section>
+      )}
       {items.length > 0 && (
         <div className={`shipping-tracker${unlocked ? ' unlocked' : ''}`}>
           <p className="shipping-tracker-text">
