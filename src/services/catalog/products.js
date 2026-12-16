@@ -102,3 +102,7 @@ export const products = [
     credit: unsplash('Costa Live', 'https://unsplash.com/@vendedorescostalive', 'https://unsplash.com/photos/a-cozy-armchair-with-a-white-blanket-draped-over-it-G3ljETYuoo8'),
   },
 ]
+
+// Product ids from most to least popular. A fixed ranking: the shop has no sales data.
+// Products missing here are listed after the ranked ones, in catalog order.
+export const popularityRanking = [3, 6, 2, 5, 11, 14, 1, 4, 8, 13, 9, 16, 12, 10, 15, 7]
