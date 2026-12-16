@@ -2,6 +2,7 @@ import { money } from '../services/pricing/index.js'
 import Button from '../design/Button.jsx'
 import Label from '../design/Label.jsx'
 import ProductImage from './ProductImage.jsx'
+import Recommendations from './Recommendations.jsx'
 
 // One hue per category. Hues come from the design system's categorical palette.
 const CATEGORY_HUE = {
@@ -16,13 +17,14 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
-export default function ProductGrid({ products, onAdd }) {
+export default function ProductGrid({ products, cart, onAdd }) {
   return (
     <section>
       <div className="section-head">
         <h2>Products</h2>
         <p>{products.length} items</p>
       </div>
+      <Recommendations cart={cart} onAdd={onAdd} variant="grid" />
       <div className="grid">
         {products.map((p) => {
           const hue = CATEGORY_HUE[p.category] ?? 'grey'
