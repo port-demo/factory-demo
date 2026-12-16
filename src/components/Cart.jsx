@@ -1,4 +1,4 @@
-import { setQty } from '../services/cart/index.js'
+import { addToCart, setQty } from '../services/cart/index.js'
 import {
   lineItems,
   subtotal,
@@ -11,6 +11,7 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
+import Recommendations from './Recommendations.jsx'
 
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
@@ -56,6 +57,7 @@ export default function Cart({ cart, setCart }) {
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
       <div className="row total"><span>Total</span><span>{money(total(cart))}</span></div>
+      <Recommendations cart={cart} onAdd={(id) => setCart((c) => addToCart(c, id))} />
     </aside>
   )
 }
