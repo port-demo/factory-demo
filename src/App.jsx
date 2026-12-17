@@ -8,11 +8,13 @@ import Button from './design/Button.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
+import FaqModal from './components/FaqModal.jsx'
 
 export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
   const count = itemCount(cart)
+  const [faqOpen, setFaqOpen] = useState(false)
 
   return (
     <div className="app">
@@ -29,6 +31,9 @@ export default function App() {
             <span className="avatar" aria-hidden="true">{user.name[0]}</span>
             <span className="user-name">{user.name}</span>
           </span>
+          <Button size="small" aria-haspopup="dialog" onClick={() => setFaqOpen(true)}>
+            FAQ
+          </Button>
           <a className="cart-link" href="#cart">
             <Button size="small">
               Cart <span className="counter">{count}</span>
@@ -43,6 +48,7 @@ export default function App() {
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
         <Cart cart={cart} setCart={setCart} />
       </main>
+      {faqOpen && <FaqModal onClose={() => setFaqOpen(false)} />}
     </div>
   )
 }
