@@ -1,8 +1,10 @@
 /* Port Shop design tokens.
-   A trimmed copy of the Port design system ("Anchor"): light theme, semantic names kept 1:1
+   A trimmed copy of the Port design system ("Anchor"): light and dark themes, semantic names kept 1:1
    (--anchor-*) so components can be swapped for the real ones later. Use the semantic tokens,
    never the raw --color-* values, in components. Fonts are loaded from Google Fonts in index.html. */
 :root {
+  color-scheme: light;
+
   /* Raw values the semantic tokens below are built from */
   --color-black-5: rgba(0, 0, 0, 0.05);
   --color-black-20: rgba(0, 0, 0, 0.2);
@@ -100,4 +102,65 @@
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
+}
+
+/* Dark theme. Same semantic tokens, dark values. Set by data-theme on <html> (see design/theme.js and
+   the inline script in index.html). Text and controls meet WCAG AA (checked in tokens.test.js). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Text */
+  --anchor-text-low: rgba(255, 255, 255, 0.4);
+  --anchor-text-medium: rgba(255, 255, 255, 0.64);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  /* Border */
+  --anchor-border-low: #2f2f31;
+  --anchor-border-medium: #767676;
+  --anchor-border-high: #9a9a9a;
+
+  /* Surfaces */
+  --anchor-background-primary: #1c1c1e;
+  --anchor-background-dim: #121213;
+  --anchor-background-dim2: #2c2c2f;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.07);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.13);
+
+  /* Primary action is white on dark. Focus rings are never colored. */
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #a9a9a9;
+
+  /* Status */
+  --anchor-alert: #ff6b6b;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  /* Categorical pairs: -low is the tinted background, -high is the text on it. */
+  --anchor-purple-low: rgba(134, 141, 255, 0.2);
+  --anchor-purple-high: #c9c0ff;
+  --anchor-ocean-blue-low: rgba(68, 124, 234, 0.2);
+  --anchor-ocean-blue-high: #a8c3ff;
+  --anchor-blue-low: rgba(60, 179, 246, 0.2);
+  --anchor-blue-high: #a9b4ff;
+  --anchor-turquoise-low: rgba(41, 199, 209, 0.2);
+  --anchor-turquoise-high: #62dce4;
+  --anchor-green-low: rgba(79, 205, 68, 0.2);
+  --anchor-green-high: #74dd82;
+  --anchor-lime-low: rgba(184, 220, 75, 0.2);
+  --anchor-lime-high: #c6e06c;
+  --anchor-yellow-low: rgba(246, 194, 60, 0.2);
+  --anchor-yellow-high: #f3cf72;
+  --anchor-orange-low: rgba(255, 154, 61, 0.2);
+  --anchor-orange-high: #ffb675;
+  --anchor-brown-low: rgba(200, 126, 89, 0.2);
+  --anchor-brown-high: #e5ad90;
+  --anchor-red-low: rgba(255, 111, 85, 0.2);
+  --anchor-red-high: #ffa391;
+  --anchor-pink-low: rgba(250, 37, 165, 0.2);
+  --anchor-pink-high: #ff94d2;
+  --anchor-grey-low: rgba(199, 199, 199, 0.2);
+  --anchor-grey-high: #cfcfcf;
 }
