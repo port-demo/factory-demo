@@ -101,3 +101,58 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
 }
+
+/* Dark theme: overrides only the semantic tokens, so components need no changes. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --anchor-text-low: rgba(255, 255, 255, 0.3);
+  --anchor-text-medium: rgba(255, 255, 255, 0.65);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  --anchor-border-low: #2e2e33;
+  --anchor-border-medium: #45454c;
+  --anchor-border-high: #8a8a93;
+
+  --anchor-background-primary: #1a1a1d;
+  --anchor-background-dim: #101012;
+  --anchor-background-dim2: #2a2a2f;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.06);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.12);
+
+  /* Primary action flips to white on dark; focus rings follow it. */
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #b0b0b0;
+
+  --anchor-alert: #ff6b6b;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  --anchor-purple-low: rgba(134, 141, 255, 0.22);
+  --anchor-purple-high: #c9ccff;
+  --anchor-ocean-blue-low: rgba(68, 124, 234, 0.22);
+  --anchor-ocean-blue-high: #b5cdfa;
+  --anchor-blue-low: rgba(60, 179, 246, 0.22);
+  --anchor-blue-high: #b4e1fb;
+  --anchor-turquoise-low: rgba(41, 199, 209, 0.22);
+  --anchor-turquoise-high: #8de6ec;
+  --anchor-green-low: rgba(79, 205, 68, 0.22);
+  --anchor-green-high: #9be892;
+  --anchor-lime-low: rgba(184, 220, 75, 0.22);
+  --anchor-lime-high: #d6ec8e;
+  --anchor-yellow-low: rgba(246, 194, 60, 0.22);
+  --anchor-yellow-high: #f7d77f;
+  --anchor-orange-low: rgba(255, 154, 61, 0.22);
+  --anchor-orange-high: #ffc590;
+  --anchor-brown-low: rgba(200, 126, 89, 0.22);
+  --anchor-brown-high: #e8b9a1;
+  --anchor-red-low: rgba(255, 111, 85, 0.22);
+  --anchor-red-high: #ffb3a4;
+  --anchor-pink-low: rgba(250, 37, 165, 0.22);
+  --anchor-pink-high: #ffa9dc;
+  --anchor-grey-low: rgba(199, 199, 199, 0.15);
+  --anchor-grey-high: #c7c7c7;
+}
