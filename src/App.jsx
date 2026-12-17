@@ -5,6 +5,7 @@ import { loadCart, addToCart, itemCount } from './services/cart/index.js'
 import { FREE_SHIPPING_THRESHOLD, money } from './services/pricing/index.js'
 import PortGlyph from './design/PortGlyph.jsx'
 import Button from './design/Button.jsx'
+import ThemeToggle from './design/ThemeToggle.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
@@ -29,6 +30,7 @@ export default function App() {
             <span className="avatar" aria-hidden="true">{user.name[0]}</span>
             <span className="user-name">{user.name}</span>
           </span>
+          <ThemeToggle />
           <a className="cart-link" href="#cart">
             <Button size="small">
               Cart <span className="counter">{count}</span>
