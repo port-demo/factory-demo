@@ -11,6 +11,7 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
+import Recommendations from './Recommendations.jsx'
 
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
@@ -52,6 +53,8 @@ export default function Cart({ cart, setCart }) {
           />
         </div>
       )}
+      <hr />
+      <Recommendations cart={cart} setCart={setCart} />
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
