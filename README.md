@@ -15,6 +15,7 @@ structure to model.
 | `cart-service` | Commerce | Customer facing | the user's cart |
 | `pricing-service` | Commerce | Customer facing | line totals, shipping, the free-shipping tracker |
 | `catalog-service` | Storefront | Customer facing | products and categories |
+| `recommendations-service` | Storefront | Customer facing | the "You may also like" suggestions in the cart |
 | `shop-web` | Storefront | Customer facing | the React UI in `src/` |
 
 ```

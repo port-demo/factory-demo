@@ -11,6 +11,7 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
+import Recommendations from './Recommendations.jsx'
 
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
@@ -38,6 +39,7 @@ export default function Cart({ cart, setCart }) {
           <span>{money(lineTotal)}</span>
         </div>
       ))}
+      <Recommendations cart={cart} setCart={setCart} />
       {items.length > 0 && (
         <div className={`shipping-tracker${unlocked ? ' unlocked' : ''}`}>
           <p className="shipping-tracker-text">
