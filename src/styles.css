@@ -114,6 +114,9 @@ h1, h2, h3 { font-weight: 500; }
 .line > span:last-child, .row > span:last-child { font-variant-numeric: tabular-nums; }
 .qty { display: inline-flex; gap: var(--space-2); align-items: center; font-variant-numeric: tabular-nums; }
 .row { color: var(--anchor-text-medium); }
+.recommendations { margin-top: var(--space-3); border-top: 1px solid var(--anchor-border-low); padding-top: var(--space-3); }
+.recommendations h3 { font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-1); }
+.recommendations .line { padding: var(--space-1) 0; }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
 /* Free-shipping tracker */
