@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, listRecommendations, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,27 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('listRecommendations returns only products from the given categories', () => {
+  const recs = listRecommendations(['Drinkware'], [])
+  assert.ok(recs.length > 0)
+  assert.ok(recs.every((p) => p.category === 'Drinkware'))
+})
+
+test('listRecommendations skips excluded product ids', () => {
+  const [first] = listRecommendations(['Drinkware'], [])
+  assert.ok(!listRecommendations(['Drinkware'], [first.id]).some((p) => p.id === first.id))
+})
+
+test('listRecommendations respects the limit and defaults to 3', () => {
+  const cats = listCategories()
+  assert.equal(listRecommendations(cats, [], 2).length, 2)
+  assert.equal(listRecommendations(cats, []).length, 3)
+})
+
+test('listRecommendations is empty for no categories or when everything is excluded', () => {
+  assert.deepEqual(listRecommendations([], []), [])
+  const ids = listProducts().filter((p) => p.category === 'Drinkware').map((p) => p.id)
+  assert.deepEqual(listRecommendations(['Drinkware'], ids), [])
 })
