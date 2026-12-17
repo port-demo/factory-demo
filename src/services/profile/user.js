@@ -4,4 +4,6 @@ export const user = {
   name: 'Alex Rivera',
   email: 'alex@example.com',
   address: '42 Market St, Springfield',
+  // Product categories the user likes. Optional; used only for recommendations.
+  preferredCategories: ['Tech', 'Audio'],
 }

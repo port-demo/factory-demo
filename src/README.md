@@ -8,7 +8,7 @@ all rules live in the services it calls.
 | Team | Storefront |
 | Tier | Customer facing, high criticality. It is the shop. |
 | Stack | React 18 and Vite, built on the Port design system tokens in `design/` |
-| Depends on | `profile-service`, `catalog-service`, `cart-service`, `pricing-service` |
+| Depends on | `profile-service`, `catalog-service`, `cart-service`, `pricing-service`, `recommendation-service` |
 | Rule | Components import services only through their `index.js` and never re-implement pricing. |
 
 Layout: `App.jsx` and `components/` are the UI, `design/` holds the design system tokens and

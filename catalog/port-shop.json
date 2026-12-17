@@ -147,6 +147,36 @@
     },
     {
       "blueprint": "service",
+      "identifier": "port-shop-recommendation-service",
+      "title": "recommendation-service",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "low",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/recommendation"
+      },
+      "readme_from": "src/services/recommendation/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-catalog-service"
+        ],
+        "provides_api": [
+          "port-shop-recommendation-api"
+        ],
+        "consumes_api": [
+          "port-shop-catalog-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
       "identifier": "port-shop-shop-web",
       "title": "shop-web",
       "team": [
@@ -167,14 +197,16 @@
           "port-shop-profile-service",
           "port-shop-catalog-service",
           "port-shop-cart-service",
-          "port-shop-pricing-service"
+          "port-shop-pricing-service",
+          "port-shop-recommendation-service"
         ],
         "provides_api": [],
         "consumes_api": [
           "port-shop-profile-api",
           "port-shop-catalog-api",
           "port-shop-cart-api",
-          "port-shop-pricing-api"
+          "port-shop-pricing-api",
+          "port-shop-recommendation-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -201,7 +233,7 @@
         "port-shop-storefront"
       ],
       "properties": {
-        "description": "listProducts(), getProduct(id), listCategories(): what the shop sells and what it costs.",
+        "description": "listProducts(), getProduct(id), listCategories(): what the shop sells, what it costs, whether it is in stock and how popular it is.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
@@ -216,6 +248,20 @@
       ],
       "properties": {
         "description": "loadCart(), addToCart(cart, productId), setQty(cart, productId, qty), itemCount(cart): the signed-in user's cart. Lines hold product ids and quantities, never prices.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-recommendation-api",
+      "title": "recommendation-service API",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "description": "recommend(cart, user): up to 3 in-stock products for the cart panel, from the cart's categories and the user's preferredCategories. Computed in the browser, nothing stored, logged or sent.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
