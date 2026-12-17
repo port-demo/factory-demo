@@ -81,6 +81,10 @@ h1, h2, h3 { font-weight: 500; }
   display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-6); align-items: start;
   max-width: 1200px; margin: 0 auto; padding: clamp(16px, 4vw, 32px);
 }
+.footer {
+  padding: var(--space-4); text-align: center;
+  font-size: var(--text-xs); color: var(--anchor-text-medium);
+}
 .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-3); }
 .section-head h2 { font-size: var(--text-2xl); line-height: 1.35; }
 .section-head p { color: var(--anchor-text-medium); font-size: var(--text-xs); }
@@ -125,7 +129,9 @@ h1, h2, h3 { font-weight: 500; }
 /* ---------- Tablet and phone ---------- */
 
 @media (max-width: 900px) {
-  .layout { grid-template-columns: 1fr; padding-bottom: calc(33vh + 20px); padding-bottom: calc(33dvh + 20px); }
+  .layout { grid-template-columns: 1fr; padding-bottom: var(--space-4); }
+  /* Keep the footer clear of the cart pinned to the lower third of the screen */
+  .footer { padding-bottom: calc(33vh + 20px); padding-bottom: calc(33dvh + 20px); }
   /* Cart pinned to the lower third of the screen; scrolls inside if it is long */
   .cart {
     position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 20;
