@@ -10,9 +10,11 @@ import {
 } from '../services/pricing/index.js'
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
+import { recommend } from '../services/recommendation/index.js'
 import ProductImage from './ProductImage.jsx'
+import Recommendations from './Recommendations.jsx'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, user, onAdd }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
@@ -38,6 +40,7 @@ export default function Cart({ cart, setCart }) {
           <span>{money(lineTotal)}</span>
         </div>
       ))}
+      <Recommendations products={recommend(cart, user)} onAdd={onAdd} />
       {items.length > 0 && (
         <div className={`shipping-tracker${unlocked ? ' unlocked' : ''}`}>
           <p className="shipping-tracker-text">
