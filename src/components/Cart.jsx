@@ -1,5 +1,5 @@
 import { setQty, addToCart } from '../services/cart/index.js'
-import { listRecommendations } from '../services/catalog/index.js'
+import { listRecommendations, MAX_RECOMMENDATIONS } from '../services/catalog/index.js'
 import {
   lineItems,
   subtotal,
@@ -12,8 +12,6 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
-
-const MAX_RECOMMENDATIONS = 3
 
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)

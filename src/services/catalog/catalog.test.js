@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, listRecommendations, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, listRecommendations, MAX_RECOMMENDATIONS, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -85,10 +85,10 @@ test('listRecommendations skips excluded product ids', () => {
   assert.ok(!listRecommendations(['Drinkware'], [first.id]).some((p) => p.id === first.id))
 })
 
-test('listRecommendations respects the limit and defaults to 3', () => {
+test('listRecommendations respects the limit and defaults to MAX_RECOMMENDATIONS', () => {
   const cats = listCategories()
   assert.equal(listRecommendations(cats, [], 2).length, 2)
-  assert.equal(listRecommendations(cats, []).length, 3)
+  assert.equal(listRecommendations(cats, []).length, MAX_RECOMMENDATIONS)
 })
 
 test('listRecommendations is empty for no categories or when everything is excluded', () => {
