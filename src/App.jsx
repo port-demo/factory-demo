@@ -8,6 +8,7 @@ import Button from './design/Button.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 
 export default function App() {
   const user = getCurrentUser()
@@ -29,6 +30,7 @@ export default function App() {
             <span className="avatar" aria-hidden="true">{user.name[0]}</span>
             <span className="user-name">{user.name}</span>
           </span>
+          <ThemeToggle />
           <a className="cart-link" href="#cart">
             <Button size="small">
               Cart <span className="counter">{count}</span>

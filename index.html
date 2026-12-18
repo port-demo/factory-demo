@@ -3,7 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Port Shop</title>
+    <!-- Sets the theme before first paint (no light flash in dark mode). Keep in sync with src/theme.js:
+         saved choice in localStorage 'port-shop-theme', else the device setting. -->
+    <script>
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem('port-shop-theme'); } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
     <!-- DM Sans (UI) and DM Mono (code), the Port design system fonts. Absolute https URLs, so they work under any Pages sub-path. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

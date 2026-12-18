@@ -1,5 +1,6 @@
 /* Port Shop design tokens.
-   A trimmed copy of the Port design system ("Anchor"): light theme, semantic names kept 1:1
+   A trimmed copy of the Port design system ("Anchor"): light theme (default) and a dark theme under
+   [data-theme='dark'], which only overrides the semantic tokens, semantic names kept 1:1
    (--anchor-*) so components can be swapped for the real ones later. Use the semantic tokens,
    never the raw --color-* values, in components. Fonts are loaded from Google Fonts in index.html. */
 :root {
@@ -100,4 +101,48 @@
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
+
+  color-scheme: light;
+}
+
+/* Dark theme: same semantic names, set on <html> by src/theme.js. Primary flips to white, so focus
+   rings and the contained button stay high contrast. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --anchor-text-low: rgba(255, 255, 255, 0.4);
+  --anchor-text-medium: rgba(255, 255, 255, 0.7);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  --anchor-border-low: #2e2e2e;
+  --anchor-border-medium: #4a4a4a;
+  --anchor-border-high: #8a8a8a;
+
+  --anchor-background-primary: #1a1a1a;
+  --anchor-background-dim: #111111;
+  --anchor-background-dim2: #2a2a2a;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.06);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.12);
+
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #b0b0b0;
+
+  --anchor-alert: #ff6b6b;
+
+  --anchor-purple-high: #c4bfff;
+  --anchor-ocean-blue-high: #a5bff5;
+  --anchor-blue-high: #a9b0ff;
+  --anchor-turquoise-high: #6fdde4;
+  --anchor-green-high: #86e08f;
+  --anchor-lime-high: #cde57a;
+  --anchor-yellow-high: #f2cf6b;
+  --anchor-orange-high: #ffb77a;
+  --anchor-brown-high: #e0a98c;
+  --anchor-red-high: #ff9c88;
+  --anchor-pink-high: #ff8cd0;
+  --anchor-grey-high: #b8b8b8;
 }
