@@ -22,6 +22,15 @@ test('product ids are unique', () => {
   assert.equal(new Set(ids).size, ids.length)
 })
 
+test('every product has a stock flag and a popularity score, and one is out of stock', () => {
+  const all = listProducts()
+  for (const p of all) {
+    assert.equal(typeof p.inStock, 'boolean', p.name)
+    assert.ok(p.popularity >= 0 && p.popularity <= 100, p.name)
+  }
+  assert.equal(all.filter((p) => !p.inStock).length, 1)
+})
+
 test('getProduct finds by id and returns undefined for an unknown id', () => {
   assert.equal(getProduct(6).name, 'Ceramic Mug')
   assert.equal(getProduct(999), undefined)
