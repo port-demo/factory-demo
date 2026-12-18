@@ -47,5 +47,12 @@ test('the declared dependencies are the real ones', () => {
     }
   }
   const actual = Object.fromEntries(Object.entries(deps).map(([k, v]) => [k, [...v].sort()]))
-  assert.deepEqual(actual, { cart: ['catalog', 'profile'], catalog: [], pricing: ['catalog'], profile: [] })
+  assert.deepEqual(actual, {
+    cart: ['catalog', 'history', 'profile'],
+    catalog: [],
+    history: ['profile'],
+    pricing: ['catalog'],
+    profile: [],
+    recommendation: ['catalog'],
+  })
 })
