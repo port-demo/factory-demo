@@ -1,4 +1,4 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, addToCart, upsellSuggestions } from '../services/cart/index.js'
 import {
   lineItems,
   subtotal,
@@ -15,6 +15,7 @@ import ProductImage from './ProductImage.jsx'
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
+  const suggestions = upsellSuggestions(cart)
 
   return (
     <aside className="ds-card cart" id="cart">
@@ -51,6 +52,23 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {suggestions.length > 0 && (
+        <section className="upsell" aria-labelledby="upsell-title">
+          <h3 id="upsell-title">Frequently Bought Together</h3>
+          {suggestions.map((p) => (
+            <div className="upsell-item" key={p.id}>
+              <ProductImage product={p} className="thumb" />
+              <span className="upsell-info">
+                <span className="upsell-name">{p.name}</span>
+                <span className="price">{money(p.price)}</span>
+              </span>
+              <Button size="small" aria-label={`Add ${p.name} to cart`} onClick={() => setCart(addToCart(cart, p.id))}>
+                Add to cart
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
