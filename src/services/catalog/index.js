@@ -4,6 +4,8 @@ import { products } from './products.js'
 // Shown when a product has no photo, or its photo fails to load. Path is relative to the site root.
 export const PLACEHOLDER_IMAGE = 'images/products/placeholder.svg'
 
+// A product without an `inStock` flag is in stock.
+export const isInStock = (product) => product?.inStock !== false
 export const listProducts = () => products
 export const getProduct = (id) => products.find((p) => p.id === id)
 export const listCategories = () => [...new Set(products.map((p) => p.category))]
