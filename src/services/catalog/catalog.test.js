@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, listPopular, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,16 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('every product has a unique popularity rank from 1 to 16', () => {
+  const ranks = listProducts().map((p) => p.popularity).sort((a, b) => a - b)
+  assert.deepEqual(ranks, Array.from({ length: 16 }, (_, i) => i + 1))
+})
+
+test('listPopular returns the most popular products first, up to the limit', () => {
+  const top = listPopular(3)
+  assert.equal(top.length, 3)
+  assert.deepEqual(top.map((p) => p.popularity), [1, 2, 3])
+  assert.equal(listPopular().length, 16)
 })

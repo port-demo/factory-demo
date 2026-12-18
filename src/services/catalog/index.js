@@ -9,3 +9,5 @@ export const getProduct = (id) => products.find((p) => p.id === id)
 export const listCategories = () => [...new Set(products.map((p) => p.category))]
 export const productImage = (product) => product?.image || PLACEHOLDER_IMAGE
 export const productImageAlt = (product) => (product?.image && product.imageAlt) || ''
+// Products from most to least popular (popularity rank 1 first).
+export const listPopular = (limit = products.length) => [...products].sort((a, b) => a.popularity - b.popularity).slice(0, limit)
