@@ -103,14 +103,16 @@
         "domain": "port-shop",
         "depends_on": [
           "port-shop-profile-service",
-          "port-shop-catalog-service"
+          "port-shop-catalog-service",
+          "port-shop-history-service"
         ],
         "provides_api": [
           "port-shop-cart-api"
         ],
         "consumes_api": [
           "port-shop-profile-api",
-          "port-shop-catalog-api"
+          "port-shop-catalog-api",
+          "port-shop-history-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -147,6 +149,66 @@
     },
     {
       "blueprint": "service",
+      "identifier": "port-shop-history-service",
+      "title": "history-service",
+      "team": [
+        "port-shop-commerce"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "low",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/history"
+      },
+      "readme_from": "src/services/history/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-profile-service"
+        ],
+        "provides_api": [
+          "port-shop-history-api"
+        ],
+        "consumes_api": [
+          "port-shop-profile-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
+      "identifier": "port-shop-recommendation-service",
+      "title": "recommendation-service",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "low",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/recommendation"
+      },
+      "readme_from": "src/services/recommendation/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-catalog-service"
+        ],
+        "provides_api": [
+          "port-shop-recommendation-api"
+        ],
+        "consumes_api": [
+          "port-shop-catalog-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
       "identifier": "port-shop-shop-web",
       "title": "shop-web",
       "team": [
@@ -167,14 +229,18 @@
           "port-shop-profile-service",
           "port-shop-catalog-service",
           "port-shop-cart-service",
-          "port-shop-pricing-service"
+          "port-shop-pricing-service",
+          "port-shop-history-service",
+          "port-shop-recommendation-service"
         ],
         "provides_api": [],
         "consumes_api": [
           "port-shop-profile-api",
           "port-shop-catalog-api",
           "port-shop-cart-api",
-          "port-shop-pricing-api"
+          "port-shop-pricing-api",
+          "port-shop-history-api",
+          "port-shop-recommendation-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -215,7 +281,7 @@
         "port-shop-commerce"
       ],
       "properties": {
-        "description": "loadCart(), addToCart(cart, productId), setQty(cart, productId, qty), itemCount(cart): the signed-in user's cart. Lines hold product ids and quantities, never prices.",
+        "description": "loadCart(), addToCart(cart, productId), setQty(cart, productId, qty), itemCount(cart): the signed-in user's cart. Lines hold product ids and quantities, never prices. Every add is recorded in the add history.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
@@ -230,6 +296,34 @@
       ],
       "properties": {
         "description": "lineItems, subtotal, shipping, total, freeShippingProgress, money: turns a cart into money. Flat $7.99 shipping, free at $75.00.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-history-api",
+      "title": "history-service API",
+      "team": [
+        "port-shop-commerce"
+      ],
+      "properties": {
+        "description": "loadHistory(), recordAdd(productId): product ids the signed-in user added to their cart, kept in the browser. Product ids only, no PII.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-recommendation-api",
+      "title": "recommendation-service API",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "description": "recommend(cart, history, limit): up to 3 products for the cart panel, scored by category match with the cart and the add history.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
