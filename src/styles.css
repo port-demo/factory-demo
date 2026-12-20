@@ -81,6 +81,13 @@ h1, h2, h3 { font-weight: 500; }
   display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-6); align-items: start;
   max-width: 1200px; margin: 0 auto; padding: clamp(16px, 4vw, 32px);
 }
+/* Full-page cart (opened in a new tab): a single centered column, cart not pinned */
+.layout-cart { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.layout-cart .cart { position: static; }
+@media (max-width: 900px) {
+  .layout-cart { padding-bottom: clamp(16px, 4vw, 32px); }
+  .layout-cart .cart { position: static; height: auto; overflow-y: visible; border-radius: var(--radius); border-bottom: 1px solid var(--anchor-border-low); padding: var(--space-4); }
+}
 .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-3); }
 .section-head h2 { font-size: var(--text-2xl); line-height: 1.35; }
 .section-head p { color: var(--anchor-text-medium); font-size: var(--text-xs); }
