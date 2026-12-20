@@ -101,3 +101,62 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
 }
+
+/* Dark theme: same semantic tokens, dark values. Switched by data-theme on <html>
+   (set before first paint in index.html, toggled by ThemeToggle). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-black-5: rgba(255, 255, 255, 0.06);
+  --color-gray-400: #2e3338;
+  --color-gray-500: #3d434a;
+  --color-gray-800: #8b949e;
+  --color-gray-1000: #c3c9cf;
+  --color-light-200: #0d1114;
+  --color-light-300: #1d2329;
+  --color-light-800-5: rgba(255, 255, 255, 0.06);
+  --color-light-800-10: rgba(255, 255, 255, 0.12);
+
+  --anchor-text-low: rgba(255, 255, 255, 0.3);
+  --anchor-text-medium: rgba(255, 255, 255, 0.65);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  --anchor-background-primary: #161b20;
+  --anchor-background-dim: var(--color-light-200);
+  --anchor-background-dim2: var(--color-light-300);
+
+  /* Primary action flips to white on dark surfaces */
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #b0b0b0;
+
+  --anchor-alert: #ff6b6b;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  --anchor-purple-low: rgba(134, 141, 255, 0.22);
+  --anchor-purple-high: #c4c8ff;
+  --anchor-ocean-blue-low: rgba(68, 124, 234, 0.22);
+  --anchor-ocean-blue-high: #a9c3f5;
+  --anchor-blue-low: rgba(60, 179, 246, 0.22);
+  --anchor-blue-high: #a3d9fb;
+  --anchor-turquoise-low: rgba(41, 199, 209, 0.22);
+  --anchor-turquoise-high: #8ae6ec;
+  --anchor-green-low: rgba(79, 205, 68, 0.22);
+  --anchor-green-high: #8fe38a;
+  --anchor-lime-low: rgba(184, 220, 75, 0.22);
+  --anchor-lime-high: #d3ea8a;
+  --anchor-yellow-low: rgba(246, 194, 60, 0.22);
+  --anchor-yellow-high: #f6d77f;
+  --anchor-orange-low: rgba(255, 154, 61, 0.22);
+  --anchor-orange-high: #ffc08a;
+  --anchor-brown-low: rgba(200, 126, 89, 0.22);
+  --anchor-brown-high: #e3b399;
+  --anchor-red-low: rgba(255, 111, 85, 0.22);
+  --anchor-red-high: #ffab9a;
+  --anchor-pink-low: rgba(250, 37, 165, 0.22);
+  --anchor-pink-high: #ff9fd6;
+  --anchor-grey-low: rgba(199, 199, 199, 0.18);
+  --anchor-grey-high: var(--color-gray-1000);
+}
