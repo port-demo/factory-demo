@@ -116,6 +116,14 @@ h1, h2, h3 { font-weight: 500; }
 .row { color: var(--anchor-text-medium); }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
+/* Recommendations */
+.recommendations { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--anchor-border-low); }
+.recommendations h3 { margin-bottom: var(--space-1); font-size: var(--text-sm); }
+.reco-line { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
+.reco-info { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: var(--text-xs); }
+.reco-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--anchor-text-high); }
+.reco-line .price { font-size: var(--text-xs); }
+
 /* Free-shipping tracker */
 .shipping-tracker { margin-top: var(--space-3); }
 .shipping-tracker-text { margin-bottom: 6px; font-size: var(--text-xs); font-weight: 500; color: var(--anchor-text-medium); }
