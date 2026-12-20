@@ -16,7 +16,7 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
-export default function ProductGrid({ products, onAdd }) {
+export default function ProductGrid({ products, onAdd, onView }) {
   return (
     <section>
       <div className="section-head">
@@ -27,7 +27,7 @@ export default function ProductGrid({ products, onAdd }) {
         {products.map((p) => {
           const hue = CATEGORY_HUE[p.category] ?? 'grey'
           return (
-            <article className="ds-card card" key={p.id}>
+            <article className="ds-card card" key={p.id} onClick={() => onView(p.id)}>
               <ProductImage product={p} />
               <div className="card-body">
                 <Label hue={hue}>{p.category}</Label>
