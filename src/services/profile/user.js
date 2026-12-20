@@ -4,4 +4,6 @@ export const user = {
   name: 'Alex Rivera',
   email: 'alex@example.com',
   address: '42 Market St, Springfield',
+  // Category names used to personalize recommendations. Not PII.
+  favoriteCategories: ['Audio', 'Tech'],
 }
