@@ -12,6 +12,7 @@ import LiveBadge from './components/LiveBadge.jsx'
 export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
+  const [, setViews] = useState(0) // a view was recorded: re-render so the cart panel re-ranks
   const count = itemCount(cart)
 
   return (
@@ -40,7 +41,7 @@ export default function App() {
         Free shipping on orders over <strong>{money(FREE_SHIPPING_THRESHOLD)}</strong>
       </p>
       <main className="layout">
-        <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
+        <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} onView={() => setViews((n) => n + 1)} />
         <Cart cart={cart} setCart={setCart} />
       </main>
     </div>
