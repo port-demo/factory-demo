@@ -117,6 +117,38 @@
     },
     {
       "blueprint": "service",
+      "identifier": "port-shop-wishlist-service",
+      "title": "wishlist-service",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "medium",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/wishlist"
+      },
+      "readme_from": "src/services/wishlist/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-profile-service",
+          "port-shop-catalog-service"
+        ],
+        "provides_api": [
+          "port-shop-wishlist-api"
+        ],
+        "consumes_api": [
+          "port-shop-profile-api",
+          "port-shop-catalog-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
       "identifier": "port-shop-pricing-service",
       "title": "pricing-service",
       "team": [
@@ -167,14 +199,16 @@
           "port-shop-profile-service",
           "port-shop-catalog-service",
           "port-shop-cart-service",
-          "port-shop-pricing-service"
+          "port-shop-pricing-service",
+          "port-shop-wishlist-service"
         ],
         "provides_api": [],
         "consumes_api": [
           "port-shop-profile-api",
           "port-shop-catalog-api",
           "port-shop-cart-api",
-          "port-shop-pricing-api"
+          "port-shop-pricing-api",
+          "port-shop-wishlist-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -216,6 +250,20 @@
       ],
       "properties": {
         "description": "loadCart(), addToCart(cart, productId), setQty(cart, productId, qty), itemCount(cart): the signed-in user's cart. Lines hold product ids and quantities, never prices.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-wishlist-api",
+      "title": "wishlist-service API",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "description": "loadWishlist(), toggleWishlist(list, productId), removeFromWishlist(list, productId), wishlistCount(list): the signed-in user's saved products. Product ids only, kept in the browser.",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false

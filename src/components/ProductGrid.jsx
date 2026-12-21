@@ -16,7 +16,7 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
-export default function ProductGrid({ products, onAdd }) {
+export default function ProductGrid({ products, onAdd, wishlist, onToggleSave }) {
   return (
     <section>
       <div className="section-head">
@@ -34,9 +34,18 @@ export default function ProductGrid({ products, onAdd }) {
                 <h3 title={p.name}>{p.name}</h3>
                 <p className="price">{money(p.price)}</p>
               </div>
-              <Button variant="contained" onClick={() => onAdd(p.id)}>
-                Add to cart
-              </Button>
+              <div className="card-actions">
+                <Button variant="contained" onClick={() => onAdd(p.id)}>
+                  Add to cart
+                </Button>
+                <Button
+                  aria-pressed={wishlist.includes(p.id)}
+                  aria-label={`${wishlist.includes(p.id) ? 'Remove' : 'Save'} ${p.name} ${wishlist.includes(p.id) ? 'from' : 'to'} wishlist`}
+                  onClick={() => onToggleSave(p.id)}
+                >
+                  {wishlist.includes(p.id) ? 'Saved' : 'Save'}
+                </Button>
+              </div>
             </article>
           )
         })}
