@@ -24,5 +24,6 @@ symptom, and why the existing tests did not catch it. Name the smallest change t
 
 ## 5. Report
 Artifacts: `repro_steps` (markdown), `root_cause` (markdown), `test_file` (path), `failing_tests` (list of test
-names), `files_in_scope` (the source files a fix is allowed to touch).
+names), `files_in_scope` (the source files a fix is allowed to touch) and `failing_test_commit` (the SHA of the commit
+you pushed with the failing test, from `git rev-parse HEAD`).
 If you cannot reproduce it, report outcome `needs_info` with what you tried.

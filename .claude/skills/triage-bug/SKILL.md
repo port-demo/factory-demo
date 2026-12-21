@@ -39,3 +39,7 @@ Artifacts: `classification`, `summary` (markdown: what the user reported, in one
 `scope` (list of the exact problems to fix), `out_of_scope` (list), and `reason` (why this classification, quoting the
 README or code you relied on).
 For `needs_info` report outcome `needs_info` with the questions as the reason.
+For `not_a_bug` and `feature_request` report outcome `rejected` with `reason` (quote the README sentence or code that
+shows why). That ends the run: nothing is fixed and no branch is created.
+For `bug`, the stage instructions also ask you to write the `plan-<work item>` entity linked to the affected service; the
+catalog uses that service to calculate the risk of the fix.

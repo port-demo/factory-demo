@@ -85,6 +85,10 @@ jobs:
           npm ci
           npx vite build --base "/factory-demo/pr-$PR/"
 
+      - name: Test
+        if: github.event.action != 'closed'
+        run: npm test
+
       - name: Publish pr-${{ env.PR }}/
         if: github.event.action != 'closed'
         run: scripts/publish-preview.sh "pr-$PR" dist "Preview PR $PR ($HEAD)"
