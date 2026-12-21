@@ -99,7 +99,20 @@ h1, h2, h3 { font-weight: 500; }
 .card-body .ds-label { align-self: flex-start; margin-bottom: var(--space-1); }
 .card h3 { font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .price { color: var(--anchor-text-medium); font-variant-numeric: tabular-nums; }
-.card .ds-button { margin-top: auto; width: 100%; }
+.card-actions { display: flex; flex-direction: column; gap: var(--space-2); margin-top: auto; }
+.card .ds-button { width: 100%; }
+
+/* ---------- Wishlist ---------- */
+
+.wishlist-list { padding: var(--space-2) var(--space-4); }
+.wishlist-item { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; }
+.wishlist-item + .wishlist-item { border-top: 1px solid var(--anchor-border-low); }
+.wishlist-item .line-name { flex: 1; min-width: 0; }
+.wishlist-item .line-name > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.wishlist-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wishlist-actions { display: inline-flex; gap: var(--space-2); flex: none; }
+.wishlist-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: var(--space-4); }
+.wishlist-empty p { color: var(--anchor-text-medium); }
 
 /* ---------- Cart ---------- */
 
