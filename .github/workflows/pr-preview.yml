@@ -145,6 +145,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Write the known-bugs list (buggy only)
+        if: github.ref_name == 'buggy'
+        env:
+          BUGS_JSON: ${{ vars.BUGS_JSON }}
+        run: |
+          # The list lives in the BUGS_JSON repository variable, not in git, so agents working from the repo never see it.
+          if [ -n "$BUGS_JSON" ]; then printf '%s' "$BUGS_JSON" > public/bugs.json; fi
       - name: Build and publish ${{ github.ref_name }}/
         run: |
           npm ci
