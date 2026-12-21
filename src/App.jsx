@@ -20,7 +20,7 @@ export default function App() {
         <div className="brand">
           <h1>
             <PortGlyph size={28} />
-            Port Shop
+            Doomstadt Emporium
           </h1>
           <LiveBadge />
         </div>
@@ -37,7 +37,7 @@ export default function App() {
         </div>
       </header>
       <p className="promo">
-        Free shipping on orders over <strong>{money(FREE_SHIPPING_THRESHOLD)}</strong>
+        By decree of Doom, free shipping on orders over <strong>{money(FREE_SHIPPING_THRESHOLD)}</strong>
       </p>
       <main className="layout">
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />

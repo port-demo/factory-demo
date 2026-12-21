@@ -4,8 +4,8 @@ import Label from '../design/Label.jsx'
 export default function LiveBadge() {
   return (
     <span role="status" aria-label="Connected to live production">
-      <Label hue="turquoise" dot>
-        Live production
+      <Label hue="emerald" dot>
+        Doomstadt live
       </Label>
     </span>
   )
