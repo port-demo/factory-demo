@@ -30,4 +30,4 @@ export function setQty(cart, productId, qty) {
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
-export const itemCount = (cart) => cart.length
+export const itemCount = (cart) => cart.reduce((sum, l) => sum + l.qty, 0)
