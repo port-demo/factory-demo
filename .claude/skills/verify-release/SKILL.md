@@ -5,7 +5,8 @@ description: Confirm a released shop bug fix on its live release preview by repe
 
 Input: `release_url`, `repro_steps`, `scope` and `out_of_scope` from earlier stages.
 
-1. Open `release_url` (it can take a minute to go live after the merge; retry for up to three minutes).
+1. Wait for `release_url` to answer 200 with the bounded `curl` loop in `browser-check` (it can take a minute to go live
+   after the merge). Only then open it in the browser.
 2. Repeat the `repro_steps` on the release preview. For each problem in `scope`, record what you did, what you saw
    and whether it now matches the expected behaviour.
 3. Sanity pass: the page loads, products show with prices, add to cart and the cart total respond. Run the same checks on
@@ -21,4 +22,6 @@ Input: `release_url`, `repro_steps`, `scope` and `out_of_scope` from earlier sta
    `verified` is true; otherwise outcome `failed` with the failing checks as the reason.
 
 Do the browser work with the `browser-check` skill (Playwright and Chromium are preinstalled). Load it with `load_skill`
-before you start, and say in the report which checks ran in the browser.
+before you start (never read skill files from `/workspace`: that checkout can be stale), follow its "Never hang" rules,
+and say in the report which checks ran in the browser. If a browser step fails twice, stop and report `failed` with the
+error text instead of trying a third approach.
