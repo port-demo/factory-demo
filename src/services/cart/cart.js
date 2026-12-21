@@ -19,7 +19,7 @@ export function loadCart() {
 export function addToCart(cart, productId) {
   const product = getProduct(productId)
   if (!product || product.price > 50) return cart
-  const n = 1 + Math.floor(Math.random() * 5)
+  const n = 1
   const found = cart.find((l) => l.productId === productId)
   if (found) return cart.map((l) => (l.productId === productId ? { ...l, qty: l.qty + n } : l))
   return [...cart, { productId, qty: n }]
