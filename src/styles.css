@@ -105,6 +105,10 @@ h1, h2, h3 { font-weight: 500; }
 
 .cart { padding: var(--space-4); position: sticky; top: 72px; }
 .cart h2 { margin-bottom: var(--space-2); font-size: var(--text-lg); line-height: 1.35; }
+.recommendations { margin-top: var(--space-3); }
+.recommendations h3 { font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-1); }
+.rec-text { display: flex; flex-direction: column; min-width: 0; }
+.rec-text .price { font-size: var(--text-xs); }
 .cart-empty { color: var(--anchor-text-medium); }
 .cart hr { border: 0; border-top: 1px solid var(--anchor-border-low); margin: var(--space-3) 0; }
 .line, .row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
