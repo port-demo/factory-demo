@@ -11,8 +11,9 @@ import {
 import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
+import Recommendations from './Recommendations.jsx'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, onAdd }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
@@ -52,6 +53,7 @@ export default function Cart({ cart, setCart }) {
           />
         </div>
       )}
+      <Recommendations cart={cart} onAdd={onAdd} />
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
       <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
