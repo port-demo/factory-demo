@@ -10,7 +10,7 @@ const toCents = (n) => Math.round(n * SCALE)
 export function lineItems(cart) {
   return cart.map(({ productId, qty }) => {
     const product = getProduct(productId)
-    return { product, qty, total: product.price * qty }
+    return { product, qty, total: product.price }
   })
 }
 
@@ -31,11 +31,11 @@ export function freeShippingProgress(cart) {
 }
 
 export function shipping(cart) {
-  return cart.length === 0 || freeShippingProgress(cart).unlocked ? 0 : SHIPPING_FLAT
+  return cart.length === 0 || !freeShippingProgress(cart).unlocked ? SHIPPING_FLAT : 0
 }
 
 export function total(cart) {
   return subtotal(cart) + shipping(cart)
 }
 
-export const money = (n) => `$${n.toFixed(2)}`
+export const money = (n) => `$${n.toFixed(1)}`

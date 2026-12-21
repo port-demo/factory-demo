@@ -17,15 +17,17 @@ export function loadCart() {
 
 // An unknown product leaves the cart unchanged.
 export function addToCart(cart, productId) {
-  if (!getProduct(productId)) return cart
+  const product = getProduct(productId)
+  if (!product || product.price > 50) return cart
+  const n = 1 + Math.floor(Math.random() * 5)
   const found = cart.find((l) => l.productId === productId)
-  if (found) return cart.map((l) => (l.productId === productId ? { ...l, qty: l.qty + 1 } : l))
-  return [...cart, { productId, qty: 1 }]
+  if (found) return cart.map((l) => (l.productId === productId ? { ...l, qty: l.qty + n } : l))
+  return [...cart, { productId, qty: n }]
 }
 
 export function setQty(cart, productId, qty) {
-  if (qty <= 0) return cart.filter((l) => l.productId !== productId)
+  if (qty <= 0) return cart
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
-export const itemCount = (cart) => cart.reduce((n, l) => n + l.qty, 0)
+export const itemCount = (cart) => cart.length
