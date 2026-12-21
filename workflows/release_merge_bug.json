@@ -1,0 +1,88 @@
+{
+  "identifier": "release_merge_bug",
+  "title": "Factory release: merge bug fix into release branch",
+  "icon": "Github",
+  "description": "Release stage of the shop bug line. Merges bugfix/<work item> into release/<work item> (never into buggy), which publishes the release preview, then reports the release URL to the factory.",
+  "nodes": [
+    {
+      "identifier": "trigger",
+      "title": "Factory stage trigger",
+      "config": {
+        "type": "SELF_SERVE_TRIGGER",
+        "userInputs": {
+          "properties": {
+            "work_item": {
+              "title": "Work item",
+              "type": "string"
+            },
+            "stage_run": {
+              "title": "Stage run",
+              "type": "string"
+            }
+          },
+          "required": [
+            "work_item",
+            "stage_run"
+          ],
+          "order": [
+            "work_item",
+            "stage_run"
+          ]
+        },
+        "published": true
+      }
+    },
+    {
+      "identifier": "merge",
+      "title": "Merge bugfix branch into release branch",
+      "config": {
+        "type": "WEBHOOK",
+        "url": "https://api.github.com/repos/port-demo/factory-demo/merges",
+        "method": "POST",
+        "headers": {
+          "Authorization": "Bearer {{ .secrets[\"GITHUB_TOKEN\"] }}",
+          "Accept": "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "base": "release/{{ .outputs.trigger.work_item }}",
+          "head": "bugfix/{{ .outputs.trigger.work_item }}",
+          "commit_message": "Bug fix release for {{ .outputs.trigger.work_item }}"
+        },
+        "synchronized": true,
+        "onFailure": "terminate"
+      }
+    },
+    {
+      "identifier": "report",
+      "title": "Report the release to the factory",
+      "config": {
+        "type": "WEBHOOK",
+        "url": "https://api.port.io/v1/factory/work-items/{{ .outputs.trigger.work_item }}/report",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stage_run": "{{ .outputs.trigger.stage_run }}",
+          "outcome": "success",
+          "artifacts": {
+            "release_url": "https://port-demo.github.io/factory-demo/release-{{ .outputs.trigger.work_item }}/"
+          }
+        },
+        "synchronized": true,
+        "onFailure": "terminate"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "sourceIdentifier": "trigger",
+      "targetIdentifier": "merge"
+    },
+    {
+      "sourceIdentifier": "merge",
+      "targetIdentifier": "report"
+    }
+  ]
+}

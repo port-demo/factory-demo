@@ -51,21 +51,29 @@ the working tree fast-forwards and the browser hot-reloads. Needs a clean tree o
 
 ## Previews and parallel demos
 
-`main` is the baseline and never changes (it's locked). Each work item gets its own copy of the app, so many people
-can run the factory line at once:
+`feature` (the clean app) and `buggy` (the app with known bugs) are the baselines and never change (lock them). `main`
+is the repo's default branch and holds the pipeline code. Each work item gets its own copy of the app, so many people
+can run the factory lines at once:
 
 ```
-main
- └─ release/wi-XXXX   created from main for each work item; the release stage merges into it
-     └─ factory/wi-XXXX → PR into release/wi-XXXX
+feature                                   buggy
+ └─ release/wi-XXXX                        └─ release/wi-XXXX      created from the line's baseline per work item
+     └─ factory/wi-XXXX → PR                   └─ bugfix/wi-XXXX → PR into release/wi-XXXX
+        (idea_to_production line)                 (bug line)
 ```
 
-`.github/workflows/pr-preview.yml` does the work:
+Previews: `/feature/` and `/buggy/` are the baselines; `/pr-<number>/` is a PR; `/release-wi-XXXX/` is a work item's
+released result. `.github/workflows/pr-preview.yml` does the work:
 
-- A PR from `factory/wi-XXXX` into `main` is retargeted to `release/wi-XXXX` (created from `main` if needed).
+- A PR from `factory/wi-XXXX` or `bugfix/wi-XXXX` into a baseline is retargeted to `release/wi-XXXX`, created from `feature`
+  (for `factory/`) or `buggy` (for `bugfix/`). Until `feature` exists, `factory/` work starts from `main`.
 - Every PR is built and published at `https://port-demo.github.io/factory-demo/pr-<number>/`. The link is posted on
   the PR and reported to the Port work item as the `preview_url` artifact (or as progress, if the stage's schema
   doesn't allow `preview_url`).
 - Every push to `release/wi-XXXX` is published at `https://port-demo.github.io/factory-demo/release-wi-XXXX/`.
+- Every push to `main`, `feature` or `buggy` publishes that baseline at `/main/`, `/feature/` or `/buggy/`.
+
+Nothing a run creates is ever merged into a baseline, so every run starts clean. A bug-line regression test lives only on
+that run's `bugfix/wi-XXXX` and `release/wi-XXXX`.
 
 `demo-reset` with a work item cleans up only that work item. Without one, it cleans up every work item.

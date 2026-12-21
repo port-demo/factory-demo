@@ -2,22 +2,24 @@ name: pr-preview
 # Per-work-item previews on GitHub Pages (https://port-demo.github.io/factory-demo/), so many people can run the
 # factory line at once without touching each other:
 #
-#   main (the baseline, never changes)
-#    └─ release/wi-XXXX   created from main for each work item; the merge stage merges into it
-#        └─ factory/wi-XXXX → PR into release/wi-XXXX
+#   feature (clean baseline)  or  buggy (buggy baseline), neither ever changes
+#    └─ release/wi-XXXX   created from the line's baseline for each work item; the release stage merges into it
+#        ├─ factory/wi-XXXX → PR into release/wi-XXXX   (idea_to_production line, baseline: feature)
+#        └─ bugfix/wi-XXXX  → PR into release/wi-XXXX   (bug line, baseline: buggy)
 #
-# - PR opened into main from factory/wi-XXXX: creates release/wi-XXXX from main and retargets the PR to it.
+# - PR opened into a baseline (main, feature or buggy) from factory/ or bugfix/wi-XXXX: creates release/wi-XXXX from the
+#   line's baseline (feature for factory/, buggy for bugfix/) and retargets the PR to it.
 # - PR opened or pushed: builds the app, publishes it at pr-<number>/, comments the link on the PR and reports it
 #   to the work item in Port as the preview_url artifact.
 # - PR closed without merging: removes pr-<number>/.
 # - Push to release/wi-XXXX (a merge): publishes it at release-wi-XXXX/.
-# - Push to main: publishes the baseline at main/ so it can be compared with a preview.
+# - Push to main, feature or buggy: publishes that baseline at main/, feature/ or buggy/ so it can be compared with a preview.
 # All previews share the gh-pages branch; scripts/publish-preview.sh retries so parallel runs don't collide.
 on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
   push:
-    branches: ['main', 'release/**']
+    branches: ['main', 'feature', 'buggy', 'release/**']
 
 permissions:
   contents: write
@@ -47,19 +49,27 @@ jobs:
       - name: Work item from the branch
         id: wi
         run: |
-          wi=$(echo "$HEAD" | sed -nE 's#^factory/(wi-[A-Za-z0-9]+)$#\1#p')
+          wi=$(echo "$HEAD" | sed -nE 's#^(factory|bugfix)/(wi-[A-Za-z0-9]+)$#\2#p')
+          # The line decides the baseline: bug fixes start from the buggy app, features from the clean one.
+          case "$HEAD" in bugfix/*) baseline=buggy ;; *) baseline=feature ;; esac
           echo "id=$wi" >> "$GITHUB_OUTPUT"
-          echo "work item: ${wi:-none}"
+          echo "baseline=$baseline" >> "$GITHUB_OUTPUT"
+          echo "work item: ${wi:-none} (baseline: $baseline)"
 
-      - name: Retarget the PR from main to release/<work item>
-        if: github.event.action == 'opened' && env.BASE == 'main' && steps.wi.outputs.id != ''
+      - name: Retarget the PR from the baseline to release/<work item>
+        if: github.event.action == 'opened' && (env.BASE == 'main' || env.BASE == 'feature' || env.BASE == 'buggy') && steps.wi.outputs.id != ''
         env:
           WI: ${{ steps.wi.outputs.id }}
+          BASELINE: ${{ steps.wi.outputs.baseline }}
         run: |
           if ! gh api "repos/$GITHUB_REPOSITORY/branches/release/$WI" --silent 2>/dev/null; then
-            sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            # Until the feature branch exists, feature work starts from main.
+            if ! sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BASELINE" --jq .object.sha 2>/dev/null); then
+              BASELINE=main
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            fi
             gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/release/$WI" -f sha="$sha" --silent
-            echo "created release/$WI from main ($sha)"
+            echo "created release/$WI from $BASELINE ($sha)"
           fi
           gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --base "release/$WI"
 
@@ -106,7 +116,7 @@ jobs:
         run: scripts/report-preview.sh "$WI" "${SITE_URL}pr-$PR/"
 
   release:
-    if: github.event_name == 'push' && !github.event.deleted && github.ref_name != 'main'
+    if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref_name, 'release/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -122,8 +132,8 @@ jobs:
           scripts/publish-preview.sh "$dir" dist "Publish $GITHUB_REF_NAME ($GITHUB_SHA)"
           echo "### Published ${SITE_URL}$dir/" >> "$GITHUB_STEP_SUMMARY"
 
-  main:
-    if: github.event_name == 'push' && github.ref_name == 'main'
+  baseline:
+    if: github.event_name == 'push' && (github.ref_name == 'main' || github.ref_name == 'feature' || github.ref_name == 'buggy')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -131,9 +141,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Build and publish main/
+      - name: Build and publish ${{ github.ref_name }}/
         run: |
           npm ci
-          npx vite build --base "/factory-demo/main/"
-          scripts/publish-preview.sh main dist "Publish main ($GITHUB_SHA)"
-          echo "### Published ${SITE_URL}main/" >> "$GITHUB_STEP_SUMMARY"
+          npx vite build --base "/factory-demo/$GITHUB_REF_NAME/"
+          scripts/publish-preview.sh "$GITHUB_REF_NAME" dist "Publish $GITHUB_REF_NAME ($GITHUB_SHA)"
+          echo "### Published ${SITE_URL}$GITHUB_REF_NAME/" >> "$GITHUB_STEP_SUMMARY"

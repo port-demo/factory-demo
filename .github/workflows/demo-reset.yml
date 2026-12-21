@@ -1,11 +1,11 @@
 name: demo-reset
 # Triggered from Port (self-service) or manually.
 #   reset         with work_item: cleans up only that work item, so other people's demos keep running:
-#                 closes its PR, deletes factory/<wi> and release/<wi>, and removes its previews.
-#   reset         without work_item: cleans up every work item (all factory/* and release/* branches, their PRs
+#                 closes its PR, deletes factory/<wi>, bugfix/<wi> and release/<wi>, and removes its previews.
+#   reset         without work_item: cleans up every work item (all factory/*, bugfix/* and release/* branches, their PRs
 #                 and all previews). Interrupts everyone; use it only when nobody is demoing.
 #   set-baseline  moves the demo-baseline tag to the current main.
-# main is the baseline and never changes, so no reset touches it.
+# main, feature and buggy are the baselines and never change, so no reset touches them.
 on:
   workflow_dispatch:
     inputs:
@@ -48,9 +48,9 @@ jobs:
           set -euo pipefail
           if [ -n "$WI" ]; then
             [[ "$WI" =~ ^wi-[A-Za-z0-9]+$ ]] || { echo "bad work item: $WI"; exit 1; }
-            branches="factory/$WI release/$WI"
+            branches="factory/$WI bugfix/$WI release/$WI"
           else
-            branches=$(git ls-remote --heads origin 'factory/*' 'release/*' | awk '{print $2}' | sed 's#refs/heads/##')
+            branches=$(git ls-remote --heads origin 'factory/*' 'bugfix/*' 'release/*' | awk '{print $2}' | sed 's#refs/heads/##')
           fi
           echo "branches: ${branches:-none}"
 

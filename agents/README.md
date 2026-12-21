@@ -38,3 +38,11 @@ environment_id=...
 
 Each try must end by reporting through Port MCP `report_work_item` with an outcome and the
 artifacts the stage expects. A run that ends without a report is not a success.
+
+## Bug line agents
+
+The shop bug line (baseline branch `buggy`, branches `bugfix/wi-XXXX`) uses five agents, one per agent stage:
+`shop-triage`, `shop-rca` (Reproduce and RCA), `shop-fixer`, `shop-bug-reviewer` and `shop-verifier`. Their
+definitions are the `agents/shop-*.md` files above; the substance is in the skills `triage-bug`,
+`reproduce-and-rca`, `fix-scope` and `verify-release`. They share the same environment as the feature line.
+Their agent IDs are not created yet.

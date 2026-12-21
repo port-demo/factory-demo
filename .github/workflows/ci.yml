@@ -12,6 +12,15 @@ on:
         description: Factory stage run id to report against
         required: true
         type: string
+      branch:
+        description: Branch to test. Defaults to factory/<work_item>; the bug line passes bugfix/<work_item>.
+        required: false
+        type: string
+      expect_failure:
+        description: Succeed only if the tests FAIL. The bug line's Reproduce stage uses it to prove a regression test fails on the buggy code.
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -22,10 +31,12 @@ jobs:
     env:
       WORK_ITEM: ${{ inputs.work_item }}
       STAGE_RUN: ${{ inputs.stage_run }}
+      BRANCH: ${{ inputs.branch || format('factory/{0}', inputs.work_item) }}
+      EXPECT_FAILURE: ${{ inputs.expect_failure }}
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: factory/${{ inputs.work_item }}
+          ref: ${{ inputs.branch || format('factory/{0}', inputs.work_item) }}
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -33,11 +44,14 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+        id: tests
+        continue-on-error: ${{ inputs.expect_failure }}
 
       - name: Report to the factory
         if: always()
         env:
           JOB_STATUS: ${{ job.status }}
+          TESTS_OUTCOME: ${{ steps.tests.outcome }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           PORT_CLIENT_ID: ${{ secrets.PORT_CLIENT_ID }}
           PORT_CLIENT_SECRET: ${{ secrets.PORT_CLIENT_SECRET }}
@@ -47,8 +61,15 @@ jobs:
             -H 'Content-Type: application/json' \
             -d "$(jq -n --arg i "$PORT_CLIENT_ID" --arg s "$PORT_CLIENT_SECRET" '{clientId:$i,clientSecret:$s}')" \
             | jq -r .accessToken)
-          if [ "$JOB_STATUS" = "success" ]; then outcome=success; else outcome=failure; fi
-          report="Build and \`npm test\` on \`factory/$WORK_ITEM\`: **$outcome**.\n\n[Actions run]($RUN_URL)"
+          if [ "$EXPECT_FAILURE" = "true" ]; then
+            # Expecting the tests to fail: pass only when the build worked and the tests really failed.
+            if [ "$JOB_STATUS" = "success" ] && [ "$TESTS_OUTCOME" = "failure" ]; then outcome=success; else outcome=failure; fi
+            what="Build, then \`npm test\` expected to fail"
+          else
+            if [ "$JOB_STATUS" = "success" ]; then outcome=success; else outcome=failure; fi
+            what="Build and \`npm test\`"
+          fi
+          report="$what on \`$BRANCH\`: **$outcome**.\n\n[Actions run]($RUN_URL)"
           curl -sf -X POST "https://api.port.io/v1/factory/work-items/$WORK_ITEM/report" \
             -H "Authorization: Bearer $token" \
             -H 'Content-Type: application/json' \
