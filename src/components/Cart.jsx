@@ -18,8 +18,8 @@ export default function Cart({ cart, setCart }) {
 
   return (
     <aside className="ds-card cart" id="cart">
-      <h2>Your cart</h2>
-      {items.length === 0 && <p className="cart-empty">Your cart is empty.</p>}
+      <h2>Your cart, my subject</h2>
+      {items.length === 0 && <p className="cart-empty">Your cart is empty. Doom awaits your tribute.</p>}
       {items.map(({ product, qty, total: lineTotal }) => (
         <div className="line" key={product.id}>
           <span className="line-name">
@@ -41,7 +41,7 @@ export default function Cart({ cart, setCart }) {
       {items.length > 0 && (
         <div className={`shipping-tracker${unlocked ? ' unlocked' : ''}`}>
           <p className="shipping-tracker-text">
-            {unlocked ? 'Free shipping unlocked' : `You're ${money(remaining)} away from free shipping`}
+            {unlocked ? 'Free shipping decreed' : `Only ${money(remaining)} more, subject, for free shipping`}
           </p>
           <ProgressBar
             percent={percent}

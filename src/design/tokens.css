@@ -1,82 +1,55 @@
-/* Port Shop design tokens.
-   A trimmed copy of the Port design system ("Anchor"): light theme, semantic names kept 1:1
-   (--anchor-*) so components can be swapped for the real ones later. Use the semantic tokens,
-   never the raw --color-* values, in components. Fonts are loaded from Google Fonts in index.html. */
+/* Doomstadt Emporium design tokens.
+   A dark metal and emerald theme on the Port design system ("Anchor") token names (--anchor-*),
+   kept 1:1 so components can be swapped for the real ones later. Use the semantic tokens,
+   never raw values, in components. Colors are solid hex so contrast can be checked in
+   src/design/contrast.test.js. Fonts are loaded from Google Fonts in index.html. */
 :root {
-  /* Raw values the semantic tokens below are built from */
-  --color-black-5: rgba(0, 0, 0, 0.05);
-  --color-black-20: rgba(0, 0, 0, 0.2);
-  --color-black-40: rgba(0, 0, 0, 0.4);
-  --color-black-60: rgba(0, 0, 0, 0.6);
-  --color-black-90: rgba(0, 0, 0, 0.9);
-  --color-gray-400: #e3e3e3;
-  --color-gray-500: #d3d3d3;
-  --color-gray-800: #7d7d7d;
-  --color-gray-1000: #5d5d5d;
-  --color-light-200: #f7f9fa;
-  --color-light-300: #e8edf0;
-  --color-light-800-5: rgba(23, 77, 100, 0.05);
-  --color-light-800-10: rgba(23, 77, 100, 0.1);
-
   /* Text */
-  --anchor-text-low: var(--color-black-20);
-  --anchor-text-medium: var(--color-black-60);
-  --anchor-text-high: var(--color-black-90);
-  --anchor-text-link: #0969da;
-  --anchor-text-contrast-high: rgba(255, 255, 255, 0.9);
+  --anchor-text-low: #8f9b94; /* disabled */
+  --anchor-text-medium: #b3beb7;
+  --anchor-text-high: #eef3ef;
+  --anchor-text-link: #5fdba5;
+  --anchor-text-contrast-high: #04100a; /* text on emerald and gold fills */
 
   /* Border */
-  --anchor-border-low: var(--color-gray-400);
-  --anchor-border-medium: var(--color-gray-500);
-  --anchor-border-high: var(--color-gray-800);
+  --anchor-border-low: #5d7066; /* card and panel edges */
+  --anchor-border-medium: #7a8f84; /* control edges */
+  --anchor-border-high: #c9a227; /* gold, hover and emphasis */
 
-  /* Surfaces */
-  --anchor-background-primary: #ffffff; /* cards and panels */
-  --anchor-background-dim: var(--color-light-200); /* app chrome */
-  --anchor-background-dim2: var(--color-light-300); /* nested dim */
-  --anchor-background-disabled: var(--color-black-5);
-  --anchor-background-item-hover: var(--color-light-800-5);
-  --anchor-background-item-pressed: var(--color-light-800-10);
+  /* Surfaces: charcoal and gunmetal */
+  --anchor-background-primary: #151c19; /* cards and panels */
+  --anchor-background-dim: #0b100e; /* app chrome */
+  --anchor-background-dim2: #232e29; /* nested dim, progress tracks */
+  --anchor-background-disabled: #232e29;
+  --anchor-background-item-hover: #1d2823;
+  --anchor-background-item-pressed: #27342e;
 
-  /* Primary action is black. Focus rings are never colored. */
-  --anchor-primary: #000000;
-  --anchor-background-button-contained-hover: var(--color-gray-1000);
-  --anchor-background-button-contained-pressed: var(--color-gray-800);
+  /* Primary action is emerald. Focus rings are gold. */
+  --anchor-primary: #2fbf71;
+  --anchor-focus: #e0b83a;
+  --anchor-background-button-contained-hover: #4fd68b;
+  --anchor-background-button-contained-pressed: #27a15e;
 
   /* Status */
-  --anchor-alert: #dc2a2a;
-  --anchor-success: rgba(79, 205, 68, 1);
-  --anchor-warning: rgba(246, 194, 60, 1);
-  --anchor-running: rgba(41, 199, 209, 1);
-  --anchor-background-success: rgba(79, 205, 68, 0.15);
+  --anchor-alert: #ff7a7a;
+  --anchor-success: #c9a227;
+  --anchor-warning: #f6c23c;
+  --anchor-running: #3ddc97;
+  --anchor-background-success: rgba(201, 162, 39, 0.15);
 
-  /* Categorical pairs: -low is the tinted background, -high is the text on it. */
-  --anchor-purple-low: rgba(134, 141, 255, 0.15);
-  --anchor-purple-high: #4a3585;
-  --anchor-ocean-blue-low: rgba(68, 124, 234, 0.15);
-  --anchor-ocean-blue-high: #1f3a6d;
-  --anchor-blue-low: rgba(60, 179, 246, 0.15);
-  --anchor-blue-high: #393ab2;
-  --anchor-turquoise-low: rgba(41, 199, 209, 0.15);
-  --anchor-turquoise-high: #066971;
-  --anchor-green-low: rgba(79, 205, 68, 0.15);
-  --anchor-green-high: #046b15;
-  --anchor-lime-low: rgba(184, 220, 75, 0.15);
-  --anchor-lime-high: #5f7816;
-  --anchor-yellow-low: rgba(246, 194, 60, 0.15);
-  --anchor-yellow-high: #745507;
-  --anchor-orange-low: rgba(255, 154, 61, 0.15);
-  --anchor-orange-high: #764416;
-  --anchor-brown-low: rgba(200, 126, 89, 0.15);
-  --anchor-brown-high: #5f311a;
-  --anchor-red-low: rgba(255, 111, 85, 0.15);
-  --anchor-red-high: #6f2518;
-  --anchor-pink-low: rgba(250, 37, 165, 0.15);
-  --anchor-pink-high: #6f1853;
-  --anchor-grey-low: rgba(199, 199, 199, 0.15);
-  --anchor-grey-high: var(--color-gray-1000);
+  /* Categorical pairs: -low is the tinted background, -high is the text on it.
+     Emerald, gold and steel are the palette of the realm. */
+  --anchor-emerald-low: #12382a;
+  --anchor-emerald-high: #7ee8b4;
+  --anchor-gold-low: #3a3012;
+  --anchor-gold-high: #f0d070;
+  --anchor-steel-low: #26323c;
+  --anchor-steel-high: #b9cbda;
+  --anchor-grey-low: #2b3631;
+  --anchor-grey-high: #c1ccc5;
 
-  /* Type */
+  /* Type: a serif display face for headings, DM Sans for everything else */
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --text-xxs: 0.625rem; /* 10px note */

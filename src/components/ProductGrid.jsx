@@ -3,25 +3,25 @@ import Button from '../design/Button.jsx'
 import Label from '../design/Label.jsx'
 import ProductImage from './ProductImage.jsx'
 
-// One hue per category. Hues come from the design system's categorical palette.
+// One hue per category: the emerald, gold and steel pairs in tokens.css.
 const CATEGORY_HUE = {
-  Bags: 'purple',
-  Drinkware: 'turquoise',
-  Audio: 'ocean-blue',
-  Home: 'orange',
-  Stationery: 'yellow',
-  Apparel: 'pink',
-  Fitness: 'green',
-  Tech: 'blue',
-  Accessories: 'brown',
+  Bags: 'steel',
+  Drinkware: 'emerald',
+  Audio: 'gold',
+  Home: 'emerald',
+  Stationery: 'gold',
+  Apparel: 'steel',
+  Fitness: 'emerald',
+  Tech: 'steel',
+  Accessories: 'gold',
 }
 
 export default function ProductGrid({ products, onAdd }) {
   return (
     <section>
       <div className="section-head">
-        <h2>Products</h2>
-        <p>{products.length} items</p>
+        <h2>The Emperor's Wares</h2>
+        <p>{products.length} treasures</p>
       </div>
       <div className="grid">
         {products.map((p) => {
@@ -35,7 +35,7 @@ export default function ProductGrid({ products, onAdd }) {
                 <p className="price">{money(p.price)}</p>
               </div>
               <Button variant="contained" onClick={() => onAdd(p.id)}>
-                Add to cart
+                Claim for Doom
               </Button>
             </article>
           )
