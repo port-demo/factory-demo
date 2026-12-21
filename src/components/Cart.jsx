@@ -1,4 +1,4 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, clearCart } from '../services/cart/index.js'
 import {
   lineItems,
   subtotal,
@@ -51,6 +51,11 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {items.length > 0 && (
+        <Button size="small" onClick={() => setCart(clearCart())}>
+          Clear cart
+        </Button>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>

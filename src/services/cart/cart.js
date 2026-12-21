@@ -28,4 +28,10 @@ export function setQty(cart, productId, qty) {
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
+// Empties the signed-in user's cart, including the stored one, and returns the empty cart.
+export function clearCart() {
+  seedCarts[getCurrentUser().id] = []
+  return []
+}
+
 export const itemCount = (cart) => cart.reduce((n, l) => n + l.qty, 0)
