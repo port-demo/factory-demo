@@ -1,6 +1,6 @@
 ---
 name: verify-release
-description: Check a released bug fix on its live release preview by repeating the original steps. Use in the Verify release stage of the bug line.
+description: Confirm a released shop bug fix on its live release preview by repeating the original steps. Use in the Verify release stage of the bug line.
 ---
 
 Input: `release_url`, `repro_steps`, `scope` and `out_of_scope` from earlier stages.
@@ -16,5 +16,5 @@ Input: `release_url`, `repro_steps`, `scope` and `out_of_scope` from earlier sta
    holds) and `verification_report` (markdown: one line per check, with PASS or FAIL). Report outcome `success` if
    `verified` is true; otherwise outcome `failed` with the failing checks as the reason.
 
-Use a headless browser if the environment has one. Otherwise load the page and its built script and exercise the
-behaviour in `node`, and say in the report which method you used.
+Do the browser work with the `browser-check` skill (Playwright and Chromium are preinstalled). Load it with `load_skill`
+before you start, and say in the report which checks ran in the browser.

@@ -1,6 +1,6 @@
 ---
 name: triage-bug
-description: Decide whether a bug report on the shop app is a real bug, not a bug, a feature request or too unclear, and scope it. Use in the Triage stage of the bug line.
+description: Classify a shop bug report as a bug, not a bug, a feature request or needs info, and scope it. Use in the Triage stage of the bug line.
 ---
 
 Triage decides what the run does next. The repository is the only source of truth: there is no ticket history,
