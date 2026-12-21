@@ -9,6 +9,7 @@ import {
   FREE_SHIPPING_THRESHOLD,
 } from '../services/pricing/index.js'
 import Button from '../design/Button.jsx'
+import Label from '../design/Label.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
 
@@ -54,7 +55,12 @@ export default function Cart({ cart, setCart }) {
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
-      <div className="row"><span>Shipping</span><span>{money(shipping(cart))}</span></div>
+      <div className="row">
+        <span className="row-label">
+          Shipping
+          {items.length > 0 && unlocked && <Label hue="green">Free shipping</Label>}
+        </span>
+        <span>{money(shipping(cart))}</span></div>
       <div className="row total"><span>Total</span><span>{money(total(cart))}</span></div>
     </aside>
   )
