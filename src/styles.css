@@ -116,6 +116,10 @@ h1, h2, h3 { font-weight: 500; }
 .row { color: var(--anchor-text-medium); }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
+/* Recommendations */
+.recommendations h3 { font-size: var(--text-sm); margin-bottom: var(--space-1); }
+.rec-price { display: block; color: var(--anchor-text-medium); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+
 /* Free-shipping tracker */
 .shipping-tracker { margin-top: var(--space-3); }
 .shipping-tracker-text { margin-bottom: 6px; font-size: var(--text-xs); font-weight: 500; color: var(--anchor-text-medium); }
