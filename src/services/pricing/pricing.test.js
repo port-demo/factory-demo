@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { subtotal, shipping, total, freeShippingProgress, SHIPPING_FLAT, FREE_SHIPPING_THRESHOLD } from './index.js'
+import { lineItems, subtotal, shipping, total, freeShippingProgress, SHIPPING_FLAT, FREE_SHIPPING_THRESHOLD } from './index.js'
 import { loadCart, setQty } from '../cart/index.js'
 
 const initialCart = loadCart()
@@ -62,5 +62,15 @@ test('above threshold: free shipping, percent clamped, total equals subtotal', (
 test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
-  assert.equal(shipping(setQty(cart, 15, 2)), 0)
+  assert.equal(shipping(setQty(cart, 15, undefined, 2)), 0)
+})
+
+test('lineItems carry the color through and color does not change prices', () => {
+  const plain = [{ productId: 1, qty: 2 }]
+  const colored = [{ productId: 1, color: 'Navy', qty: 2 }]
+  assert.equal(lineItems(colored)[0].color, 'Navy')
+  assert.equal(lineItems(plain)[0].color, undefined)
+  assert.equal(subtotal(colored), subtotal(plain))
+  assert.equal(shipping(colored), shipping(plain))
+  assert.equal(total(colored), total(plain))
 })

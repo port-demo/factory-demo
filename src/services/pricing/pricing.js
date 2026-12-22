@@ -8,9 +8,9 @@ const SCALE = 100
 const toCents = (n) => Math.round(n * SCALE)
 
 export function lineItems(cart) {
-  return cart.map(({ productId, qty }) => {
+  return cart.map(({ productId, color, qty }) => {
     const product = getProduct(productId)
-    return { product, qty, total: product.price * qty }
+    return { product, color, qty, total: product.price * qty }
   })
 }
 

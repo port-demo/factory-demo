@@ -20,24 +20,30 @@ export default function Cart({ cart, setCart }) {
     <aside className="ds-card cart" id="cart">
       <h2>Your cart</h2>
       {items.length === 0 && <p className="cart-empty">Your cart is empty.</p>}
-      {items.map(({ product, qty, total: lineTotal }) => (
-        <div className="line" key={product.id}>
+      {items.map(({ product, color, qty, total: lineTotal }) => {
+        const name = color ? `${product.name}, ${color}` : product.name
+        return (
+        <div className="line" key={`${product.id}-${color ?? ''}`}>
           <span className="line-name">
             <ProductImage product={product} className="thumb" />
-            <span>{product.name}</span>
+            <span>
+              {product.name}
+              {color && <span className="line-color">{color}</span>}
+            </span>
           </span>
           <span className="qty">
-            <Button size="small" iconOnly aria-label={`Remove one ${product.name}`} onClick={() => setCart(setQty(cart, product.id, qty - 1))}>
+            <Button size="small" iconOnly aria-label={`Remove one ${name}`} onClick={() => setCart(setQty(cart, product.id, color, qty - 1))}>
               −
             </Button>
             {qty}
-            <Button size="small" iconOnly aria-label={`Add one ${product.name}`} onClick={() => setCart(setQty(cart, product.id, qty + 1))}>
+            <Button size="small" iconOnly aria-label={`Add one ${name}`} onClick={() => setCart(setQty(cart, product.id, color, qty + 1))}>
               +
             </Button>
           </span>
           <span>{money(lineTotal)}</span>
         </div>
-      ))}
+        )
+      })}
       {items.length > 0 && (
         <div className={`shipping-tracker${unlocked ? ' unlocked' : ''}`}>
           <p className="shipping-tracker-text">

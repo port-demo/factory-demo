@@ -4,9 +4,13 @@
 const UNSPLASH_LICENSE = 'Unsplash License'
 const unsplash = (author, authorUrl, sourceUrl) => ({ author, authorUrl, sourceUrl, license: UNSPLASH_LICENSE })
 
+// Colors offered for Apparel and Bags products. Color never changes price or photo.
+const COLORS = ['Black', 'Navy', 'Olive']
+
 export const products = [
   {
     id: 1, name: 'Canvas Backpack', price: 54.0, category: 'Bags',
+    colors: COLORS,
     image: 'images/products/canvas-backpack.jpg',
     imageAlt: 'Navy canvas backpack with a small yellow tag, standing on a white floor',
     credit: unsplash('Sun Lingyan', 'https://unsplash.com/@sunlingyan', 'https://unsplash.com/photos/black-backpack-on-white-floor-_H0fjILH5Vw'),
@@ -43,6 +47,7 @@ export const products = [
   },
   {
     id: 7, name: 'Running Socks', price: 9.99, category: 'Apparel',
+    colors: COLORS,
     image: 'images/products/running-socks.jpg',
     imageAlt: 'Three pairs of knitted socks in grey, purple and yellow',
     credit: unsplash('Mockup Graphics', 'https://unsplash.com/@mockupgraphics', 'https://unsplash.com/photos/blue-and-black-socks-on-white-background-YHmZBuNCLvQ'),
@@ -73,6 +78,7 @@ export const products = [
   },
   {
     id: 12, name: 'Beanie Hat', price: 18.0, category: 'Apparel',
+    colors: COLORS,
     image: 'images/products/beanie-hat.jpg',
     imageAlt: 'Black knitted beanie hat with a small round label',
     credit: unsplash('Ryan Hoffman', 'https://unsplash.com/@ryanhoffman007', 'https://unsplash.com/photos/black-knit-cap-on-white-surface-2BK0JEwQSpQ'),
