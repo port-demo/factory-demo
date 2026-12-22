@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { productColors } from '../services/catalog/index.js'
 import { money } from '../services/pricing/index.js'
 import Button from '../design/Button.jsx'
 import Label from '../design/Label.jsx'
@@ -16,6 +18,35 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
+function ProductCard({ product: p, onAdd }) {
+  const hue = CATEGORY_HUE[p.category] ?? 'grey'
+  const colors = productColors(p)
+  const [color, setColor] = useState(colors[0])
+  return (
+    <article className="ds-card card">
+      <ProductImage product={p} />
+      <div className="card-body">
+        <Label hue={hue}>{p.category}</Label>
+        <h3 title={p.name}>{p.name}</h3>
+        <p className="price">{money(p.price)}</p>
+        {colors.length > 0 && (
+          <label className="color-field">
+            <span>Color</span>
+            <select className="color-select" value={color} onChange={(e) => setColor(e.target.value)}>
+              {colors.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+        )}
+      </div>
+      <Button variant="contained" onClick={() => onAdd(p.id, color)}>
+        Add to cart
+      </Button>
+    </article>
+  )
+}
+
 export default function ProductGrid({ products, onAdd }) {
   return (
     <section>
@@ -24,22 +55,9 @@ export default function ProductGrid({ products, onAdd }) {
         <p>{products.length} items</p>
       </div>
       <div className="grid">
-        {products.map((p) => {
-          const hue = CATEGORY_HUE[p.category] ?? 'grey'
-          return (
-            <article className="ds-card card" key={p.id}>
-              <ProductImage product={p} />
-              <div className="card-body">
-                <Label hue={hue}>{p.category}</Label>
-                <h3 title={p.name}>{p.name}</h3>
-                <p className="price">{money(p.price)}</p>
-              </div>
-              <Button variant="contained" onClick={() => onAdd(p.id)}>
-                Add to cart
-              </Button>
-            </article>
-          )
-        })}
+        {products.map((p) => (
+          <ProductCard key={p.id} product={p} onAdd={onAdd} />
+        ))}
       </div>
     </section>
   )

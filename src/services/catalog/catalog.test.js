@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, productImage, productImageAlt, productColors, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,17 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('only the Apparel and Bags products offer colors', () => {
+  for (const p of listProducts()) {
+    const colored = p.category === 'Apparel' || p.category === 'Bags'
+    assert.equal(productColors(p).length > 0, colored, p.name)
+  }
+  assert.deepEqual(productColors(getProduct(1)), ['Black', 'Navy', 'Olive'])
+})
+
+test('productColors is empty for a product without colors or an unknown product', () => {
+  assert.deepEqual(productColors(getProduct(6)), [])
+  assert.deepEqual(productColors(undefined), [])
 })
