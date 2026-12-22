@@ -32,7 +32,7 @@
 
   /* Surfaces */
   --anchor-background-primary: #ffffff; /* cards and panels */
-  --anchor-background-dim: var(--color-light-200); /* app chrome */
+  --anchor-background-dim: #fff44f; /* app chrome: lemon yellow page background */
   --anchor-background-dim2: var(--color-light-300); /* nested dim */
   --anchor-background-disabled: var(--color-black-5);
   --anchor-background-item-hover: var(--color-light-800-5);
