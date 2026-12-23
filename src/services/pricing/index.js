@@ -7,5 +7,6 @@ export {
   freeShippingProgress,
   shipping,
   total,
+  buyNowSummary,
   money,
 } from './pricing.js'

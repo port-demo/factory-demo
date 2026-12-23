@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { subtotal, shipping, total, freeShippingProgress, SHIPPING_FLAT, FREE_SHIPPING_THRESHOLD } from './index.js'
+import { subtotal, shipping, total, freeShippingProgress, buyNowSummary, SHIPPING_FLAT, FREE_SHIPPING_THRESHOLD } from './index.js'
 import { loadCart, setQty } from '../cart/index.js'
 
 const initialCart = loadCart()
@@ -63,4 +63,32 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   const cart = cartOf([1, 1], [9, 1], [15, 1]) // 70.00
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
+})
+
+test('buy now: a product below the free-shipping threshold pays flat shipping on one unit', () => {
+  const s = buyNowSummary(1) // 54.00
+  assert.equal(s.product.name, 'Canvas Backpack')
+  assert.equal(s.qty, 1)
+  assert.equal(s.subtotal, 54)
+  assert.equal(s.shipping, SHIPPING_FLAT)
+  assert.equal(s.total, 54 + SHIPPING_FLAT)
+})
+
+test('buy now: a product above the free-shipping threshold ships free', () => {
+  for (const id of [3, 14]) { // 79.99 and 89.00
+    const s = buyNowSummary(id)
+    assert.equal(s.shipping, 0)
+    assert.equal(s.total, s.subtotal)
+  }
+})
+
+test('buy now ignores the cart contents and does not change the cart', () => {
+  const cart = loadCart()
+  const before = structuredClone(cart)
+  assert.equal(buyNowSummary(5).subtotal, 12.5)
+  assert.deepEqual(cart, before)
+})
+
+test('buy now: an unknown product returns null', () => {
+  assert.equal(buyNowSummary(9999), null)
 })
