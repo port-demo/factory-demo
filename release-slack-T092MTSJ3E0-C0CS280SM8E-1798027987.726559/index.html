@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Port Shop</title>
+    <!-- Sets the theme before first paint (no flash). Same rule as resolveTheme() in src/design/theme.js. -->
+    <script>
+      (function () {
+        var theme = null
+        try { theme = localStorage.getItem('port-shop-theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          var dark = false
+          try { dark = matchMedia('(prefers-color-scheme: dark)').matches } catch (e) {}
+          theme = dark ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
     <!-- DM Sans (UI) and DM Mono (code), the Port design system fonts. Absolute https URLs, so they work under any Pages sub-path. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,8 +24,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1798027987.726559/assets/index-BEc28yQV.js"></script>
-    <link rel="stylesheet" crossorigin href="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1798027987.726559/assets/index-D9kGaELT.css">
+    <script type="module" crossorigin src="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1798027987.726559/assets/index-CjEgWu0f.js"></script>
+    <link rel="stylesheet" crossorigin href="/factory-demo/release-slack-T092MTSJ3E0-C0CS280SM8E-1798027987.726559/assets/index-Dd6wjQiA.css">
   </head>
   <body>
     <div id="root"></div>
