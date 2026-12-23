@@ -38,4 +38,13 @@ export function total(cart) {
   return subtotal(cart) + shipping(cart)
 }
 
+// A "Buy now" purchase: one product, quantity 1, priced with the cart rules on a one-line cart.
+// An unknown product returns null. The shopper's real cart is never involved.
+export function buyNowSummary(productId) {
+  if (!getProduct(productId)) return null
+  const cart = [{ productId, qty: 1 }]
+  const [{ product, qty }] = lineItems(cart)
+  return { product, qty, subtotal: subtotal(cart), shipping: shipping(cart), total: total(cart) }
+}
+
 export const money = (n) => `$${n.toFixed(2)}`
