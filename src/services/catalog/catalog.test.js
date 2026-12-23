@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, listInStockProducts, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -57,6 +57,20 @@ test('every product image has credit data and is listed in CREDITS.md', () => {
 test('product images are all different files', () => {
   const images = listProducts().map((p) => p.image)
   assert.equal(new Set(images).size, images.length)
+})
+
+test('every product has an inStock flag and a numeric popularity, and some are out of stock', () => {
+  for (const p of listProducts()) {
+    assert.equal(typeof p.inStock, 'boolean', p.name)
+    assert.ok(Number.isFinite(p.popularity), p.name)
+  }
+  assert.ok(listProducts().some((p) => !p.inStock))
+})
+
+test('listInStockProducts returns only in-stock products', () => {
+  const inStock = listInStockProducts()
+  assert.ok(inStock.length > 0 && inStock.length < listProducts().length)
+  assert.ok(inStock.every((p) => p.inStock))
 })
 
 test('the placeholder image exists', () => {

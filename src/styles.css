@@ -112,6 +112,9 @@ h1, h2, h3 { font-weight: 500; }
 .line-name { display: flex; align-items: center; gap: var(--space-2); }
 .product-img.thumb { flex: none; width: 48px; height: 36px; }
 .line > span:last-child, .row > span:last-child { font-variant-numeric: tabular-nums; }
+.recommendations h3 { font-size: var(--text-base); margin-bottom: var(--space-1); }
+.rec-name, .rec-price { display: block; }
+.rec-price { color: var(--anchor-text-medium); font-variant-numeric: tabular-nums; }
 .qty { display: inline-flex; gap: var(--space-2); align-items: center; font-variant-numeric: tabular-nums; }
 .row { color: var(--anchor-text-medium); }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }

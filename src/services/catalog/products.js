@@ -1,10 +1,30 @@
-// 16 hardcoded products. Prices are in dollars.
+// 16 hardcoded products. Prices are in dollars. inStock and popularity are seed data (see STOCK_AND_POPULARITY).
 // image: path relative to the site root (resolve it with the app's base URL), a 600x450 JPEG in public/images/products/.
 // imageAlt: describes the photo. credit: who took it and under which licence (full list: public/images/CREDITS.md).
 const UNSPLASH_LICENSE = 'Unsplash License'
 const unsplash = (author, authorUrl, sourceUrl) => ({ author, authorUrl, sourceUrl, license: UNSPLASH_LICENSE })
 
-export const products = [
+// Seed data standing in for real stock levels and sales analytics. popularity: higher sells more.
+const STOCK_AND_POPULARITY = {
+  1: { inStock: true, popularity: 90 },
+  2: { inStock: true, popularity: 85 },
+  3: { inStock: true, popularity: 95 },
+  4: { inStock: true, popularity: 50 },
+  5: { inStock: true, popularity: 60 },
+  6: { inStock: true, popularity: 80 },
+  7: { inStock: true, popularity: 40 },
+  8: { inStock: true, popularity: 55 },
+  9: { inStock: true, popularity: 65 },
+  10: { inStock: false, popularity: 70 },
+  11: { inStock: true, popularity: 75 },
+  12: { inStock: true, popularity: 45 },
+  13: { inStock: true, popularity: 35 },
+  14: { inStock: true, popularity: 72 },
+  15: { inStock: true, popularity: 30 },
+  16: { inStock: false, popularity: 58 },
+}
+
+const baseProducts = [
   {
     id: 1, name: 'Canvas Backpack', price: 54.0, category: 'Bags',
     image: 'images/products/canvas-backpack.jpg',
@@ -102,3 +122,5 @@ export const products = [
     credit: unsplash('Costa Live', 'https://unsplash.com/@vendedorescostalive', 'https://unsplash.com/photos/a-cozy-armchair-with-a-white-blanket-draped-over-it-G3ljETYuoo8'),
   },
 ]
+
+export const products = baseProducts.map((p) => ({ ...p, ...STOCK_AND_POPULARITY[p.id] }))
