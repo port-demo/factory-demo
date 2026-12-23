@@ -3,6 +3,7 @@ import { listProducts } from './services/catalog/index.js'
 import { getCurrentUser } from './services/profile/index.js'
 import { loadCart, addToCart, itemCount } from './services/cart/index.js'
 import { FREE_SHIPPING_THRESHOLD, money } from './services/pricing/index.js'
+import { initialTheme, otherTheme, setTheme } from './design/theme.js'
 import PortGlyph from './design/PortGlyph.jsx'
 import Button from './design/Button.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
@@ -13,6 +14,13 @@ export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
   const count = itemCount(cart)
+  const [theme, setThemeState] = useState(initialTheme)
+  const label = theme === 'dark' ? 'Dark' : 'Light'
+  const toggleTheme = () => {
+    const next = otherTheme(theme)
+    setTheme(next)
+    setThemeState(next)
+  }
 
   return (
     <div className="app">
@@ -29,6 +37,9 @@ export default function App() {
             <span className="avatar" aria-hidden="true">{user.name[0]}</span>
             <span className="user-name">{user.name}</span>
           </span>
+          <Button size="small" onClick={toggleTheme} aria-label={`Theme: ${label}. Switch to ${otherTheme(theme)} theme`}>
+            Theme: {label}
+          </Button>
           <a className="cart-link" href="#cart">
             <Button size="small">
               Cart <span className="counter">{count}</span>
