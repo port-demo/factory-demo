@@ -147,6 +147,38 @@
     },
     {
       "blueprint": "service",
+      "identifier": "port-shop-recommendation-service",
+      "title": "recommendation-service",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "tier": "Customer Facing",
+        "criticality": "low",
+        "lifecycle": "Production",
+        "language": "Node",
+        "type": "Backend",
+        "url": "https://github.com/port-demo/factory-demo/tree/main/src/services/recommendation"
+      },
+      "readme_from": "src/services/recommendation/README.md",
+      "relations": {
+        "domain": "port-shop",
+        "depends_on": [
+          "port-shop-profile-service",
+          "port-shop-catalog-service"
+        ],
+        "provides_api": [
+          "port-shop-recommendation-api"
+        ],
+        "consumes_api": [
+          "port-shop-profile-api",
+          "port-shop-catalog-api"
+        ],
+        "github_repository": "factory-demo"
+      }
+    },
+    {
+      "blueprint": "service",
       "identifier": "port-shop-shop-web",
       "title": "shop-web",
       "team": [
@@ -167,14 +199,16 @@
           "port-shop-profile-service",
           "port-shop-catalog-service",
           "port-shop-cart-service",
-          "port-shop-pricing-service"
+          "port-shop-pricing-service",
+          "port-shop-recommendation-service"
         ],
         "provides_api": [],
         "consumes_api": [
           "port-shop-profile-api",
           "port-shop-catalog-api",
           "port-shop-cart-api",
-          "port-shop-pricing-api"
+          "port-shop-pricing-api",
+          "port-shop-recommendation-api"
         ],
         "github_repository": "factory-demo"
       }
@@ -230,6 +264,20 @@
       ],
       "properties": {
         "description": "lineItems, subtotal, shipping, total, freeShippingProgress, money: turns a cart into money. Flat $7.99 shipping, free at $75.00.",
+        "status": "Active",
+        "visibility": "Internal",
+        "pii_data_source": false
+      }
+    },
+    {
+      "blueprint": "api",
+      "identifier": "port-shop-recommendation-api",
+      "title": "recommendation-service API",
+      "team": [
+        "port-shop-storefront"
+      ],
+      "properties": {
+        "description": "recommendFor(cart): up to 3 products for the cart page, from the cart and the signed-in user's past orders (product ids and dates only).",
         "status": "Active",
         "visibility": "Internal",
         "pii_data_source": false
