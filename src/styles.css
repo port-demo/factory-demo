@@ -116,6 +116,13 @@ h1, h2, h3 { font-weight: 500; }
 .row { color: var(--anchor-text-medium); }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
+/* Recommendations */
+.recommendations { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--anchor-border-low); }
+.recommendations h3 { margin-bottom: var(--space-1); font-size: var(--text-sm); }
+.rec-info { display: flex; flex-direction: column; min-width: 0; }
+.rec-info > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rec-info .price { font-size: var(--text-xs); }
+
 /* Free-shipping tracker */
 .shipping-tracker { margin-top: var(--space-3); }
 .shipping-tracker-text { margin-bottom: 6px; font-size: var(--text-xs); font-weight: 500; color: var(--anchor-text-medium); }
