@@ -38,4 +38,4 @@ export function total(cart) {
   return subtotal(cart) + shipping(cart)
 }
 
-export const money = (n) => `$${n.toFixed(1)}`
+export const money = (n) => `$${n.toFixed(2)}`
