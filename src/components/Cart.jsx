@@ -1,4 +1,5 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, addToCart } from '../services/cart/index.js'
+import { recommendForCart } from '../services/recommendation/index.js'
 import {
   lineItems,
   subtotal,
@@ -12,8 +13,18 @@ import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
 
+// Suggestions are optional: if the recommendation service fails, the cart renders without them.
+function suggestionsFor(cart) {
+  try {
+    return recommendForCart(cart)
+  } catch {
+    return []
+  }
+}
+
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
+  const suggestions = suggestionsFor(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
   return (
@@ -51,6 +62,23 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {suggestions.length > 0 && (
+        <section className="suggestions" aria-label="You might also like">
+          <h3>You might also like</h3>
+          {suggestions.map((product) => (
+            <div className="suggestion" key={product.id}>
+              <span className="line-name">
+                <ProductImage product={product} className="thumb" />
+                <span>{product.name}</span>
+              </span>
+              <span className="price">{money(product.price)}</span>
+              <Button size="small" aria-label={`Add ${product.name} to cart`} onClick={() => setCart(addToCart(cart, product.id))}>
+                Add
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
