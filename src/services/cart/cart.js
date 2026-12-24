@@ -26,7 +26,7 @@ export function addToCart(cart, productId) {
 }
 
 export function setQty(cart, productId, qty) {
-  if (qty <= 0) return cart
+  if (qty <= 0) return cart.filter((l) => l.productId !== productId)
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
