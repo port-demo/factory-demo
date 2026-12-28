@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { listProducts } from './services/catalog/index.js'
 import { getCurrentUser } from './services/profile/index.js'
 import { loadCart, addToCart, itemCount } from './services/cart/index.js'
@@ -8,11 +8,25 @@ import Button from './design/Button.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
+import Menorah from './components/Menorah.jsx'
+import { CHANNUKAH_THEME, loadChannukahMode, saveChannukahMode } from './theme.js'
 
 export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
   const count = itemCount(cart)
+  const [channukah, setChannukah] = useState(() => loadChannukahMode())
+
+  // Before paint, so a remembered theme does not flash the default one.
+  useLayoutEffect(() => {
+    if (channukah) document.documentElement.dataset.theme = CHANNUKAH_THEME
+    else delete document.documentElement.dataset.theme
+  }, [channukah])
+
+  const toggleChannukah = () => {
+    setChannukah(!channukah)
+    saveChannukahMode(!channukah)
+  }
 
   return (
     <div className="app">
@@ -21,10 +35,14 @@ export default function App() {
           <h1>
             <PortGlyph size={28} />
             Port Shop
+            {channukah && <Menorah />}
           </h1>
           <LiveBadge />
         </div>
         <div className="header-actions">
+          <Button size="small" className="theme-toggle" aria-pressed={channukah} onClick={toggleChannukah}>
+            Channukah mode
+          </Button>
           <span className="user-chip">
             <span className="avatar" aria-hidden="true">{user.name[0]}</span>
             <span className="user-name">{user.name}</span>
@@ -37,6 +55,7 @@ export default function App() {
         </div>
       </header>
       <p className="promo">
+        {channukah && 'Happy Channukah! '}
         Free shipping on orders over <strong>{money(FREE_SHIPPING_THRESHOLD)}</strong>
       </p>
       <main className="layout">

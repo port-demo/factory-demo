@@ -101,3 +101,25 @@
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
 }
+
+/* Channukah mode: blue, white and gold. Only semantic tokens are overridden, plus a few for the
+   header, promo banner and gold accent that only this theme uses. Success (green) is unchanged. */
+:root[data-theme='channukah'] {
+  --color-blue-700: #1d4fa8;
+  --color-blue-800: #0f3d8c;
+  --color-blue-900: #0a2a63;
+  --color-gold-200: #fbe7a8;
+  --color-gold-400: #f2c14e;
+
+  --anchor-background-dim: #eef3fc;
+  --anchor-background-dim2: #dbe6f8;
+
+  --anchor-primary: var(--color-blue-800);
+  --anchor-background-button-contained-hover: var(--color-blue-700);
+  --anchor-background-button-contained-pressed: var(--color-blue-900);
+
+  --anchor-accent: var(--color-gold-400);
+  --anchor-background-header: var(--color-blue-800);
+  --anchor-text-header: #ffffff;
+  --anchor-background-promo: var(--color-gold-200);
+}

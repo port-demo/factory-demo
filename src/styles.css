@@ -77,6 +77,26 @@ h1, h2, h3 { font-weight: 500; }
 }
 .promo strong { color: var(--anchor-text-high); font-weight: 500; }
 
+/* ---------- Channukah mode (colors in design/tokens.css) ---------- */
+
+:root[data-theme='channukah'] .header {
+  background: var(--anchor-background-header); color: var(--anchor-text-header);
+  border-bottom: 2px solid var(--anchor-accent);
+}
+:root[data-theme='channukah'] .header :focus-visible { outline-color: var(--anchor-accent); }
+:root[data-theme='channukah'] .header .user-chip { color: var(--anchor-text-header); }
+/* The tinted pills need a light surface under them to stay readable on blue. */
+:root[data-theme='channukah'] .header .avatar { background: var(--anchor-background-primary); }
+:root[data-theme='channukah'] .brand [role='status'] { display: inline-flex; border-radius: var(--radius-full); background: var(--anchor-background-primary); }
+/* The buttons are white or gold, so their text stays dark rather than inheriting the header's. */
+:root[data-theme='channukah'] .header .counter { color: var(--anchor-text-high); }
+:root[data-theme='channukah'] .theme-toggle[aria-pressed='true'] { background: var(--anchor-accent); border-color: var(--anchor-accent); }
+:root[data-theme='channukah'] .promo,
+:root[data-theme='channukah'] .promo strong { color: var(--anchor-text-high); }
+:root[data-theme='channukah'] .promo { background: var(--anchor-background-promo); border-bottom-color: var(--anchor-accent); }
+.menorah { flex: none; color: var(--anchor-accent); }
+.menorah-flames { fill: var(--anchor-accent); }
+
 .layout {
   display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-6); align-items: start;
   max-width: 1200px; margin: 0 auto; padding: clamp(16px, 4vw, 32px);
@@ -124,6 +144,11 @@ h1, h2, h3 { font-weight: 500; }
 
 /* ---------- Tablet and phone ---------- */
 
+/* The header wraps instead of overflowing when the toggle no longer fits beside the brand. */
+@media (max-width: 760px) {
+  .header { flex-wrap: wrap; height: auto; min-height: 56px; padding-top: var(--space-2); padding-bottom: var(--space-2); row-gap: var(--space-1); }
+}
+
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; padding-bottom: calc(33vh + 20px); padding-bottom: calc(33dvh + 20px); }
   /* Cart pinned to the lower third of the screen; scrolls inside if it is long */
@@ -137,7 +162,6 @@ h1, h2, h3 { font-weight: 500; }
   .line, .row { padding: 5px 0; }
 }
 @media (max-width: 480px) {
-  .header { flex-wrap: wrap; height: auto; min-height: 56px; padding-top: var(--space-2); padding-bottom: var(--space-2); row-gap: var(--space-1); }
   .brand { gap: var(--space-2); }
   .user-name { display: none; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
