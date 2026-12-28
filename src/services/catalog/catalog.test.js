@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, productImage, productImageAlt, recommendProducts, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,47 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+const recommended = (ids, limit) => recommendProducts(ids, limit).map((p) => p.name)
+const allIds = listProducts().map((p) => p.id)
+
+test('recommends by category pairing for the starting cart (mug and notebooks)', () => {
+  assert.deepEqual(recommended([6, 5]), ['Plant Pot', 'Desk Lamp', 'Throw Blanket'])
+})
+
+test('a recommended product that is added is no longer suggested', () => {
+  assert.ok(!recommended([6, 5, 13]).includes('Plant Pot'))
+})
+
+test('equal scores are ordered by price', () => {
+  assert.deepEqual(recommended([10]), ['Running Socks', 'Beanie Hat', 'Canvas Backpack'])
+})
+
+test('free slots go to the cheapest other products', () => {
+  assert.deepEqual(recommended([10, 7, 12]), ['Yoga Mat', 'Canvas Backpack', 'Sticker Pack'])
+})
+
+test('a repeated product id counts once', () => {
+  assert.deepEqual(recommendProducts([10, 7, 7, 7, 12]), recommendProducts([10, 7, 12]))
+})
+
+test('unknown product ids are ignored', () => {
+  assert.deepEqual(recommendProducts([6, 999, 5]), recommendProducts([6, 5]))
+  assert.deepEqual(recommendProducts([999]), [])
+})
+
+test('recommends nothing for an empty cart or when every product is in it', () => {
+  assert.deepEqual(recommendProducts([]), [])
+  assert.deepEqual(recommendProducts(allIds), [])
+})
+
+test('recommends only what is left when fewer products than the limit remain', () => {
+  assert.deepEqual(recommended(allIds.filter((id) => id !== 8)), ['Yoga Mat'])
+  assert.equal(recommendProducts(allIds.filter((id) => id !== 8 && id !== 9)).length, 2)
+})
+
+test('the limit is respected', () => {
+  assert.equal(recommendProducts([6], 1).length, 1)
+  assert.equal(recommendProducts([6], 5).length, 5)
 })
