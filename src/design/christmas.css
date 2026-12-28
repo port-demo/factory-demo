@@ -1,0 +1,33 @@
+/* Christmas theme. Every theme colour and override lives here: to remove the theme, delete this
+   file and its import in main.jsx. Imported after styles.css so these rules win.
+   --anchor-primary is deliberately left alone, because it also colours focus rings. */
+:root {
+  --christmas-snow: #f4f8f6;
+  --christmas-red: #b3202a;
+  --christmas-red-hover: #8f1921;
+  --christmas-red-pressed: #741219;
+  --christmas-green: #14532d;
+}
+
+body { background: var(--christmas-snow); }
+
+/* Candy-stripe garland on the header's bottom edge. It is painted inside the 4px bottom border,
+   so it follows the header when it wraps and never covers the content. */
+.header {
+  border-bottom: 4px solid transparent;
+  background:
+    linear-gradient(var(--anchor-background-primary), var(--anchor-background-primary)) padding-box,
+    repeating-linear-gradient(135deg, var(--christmas-red) 0 8px, var(--christmas-green) 8px 16px) border-box;
+}
+
+.promo { background: var(--christmas-green); border-bottom-color: var(--christmas-green); }
+.promo, .promo strong { color: #ffffff; }
+
+.section-head h2, .cart h2 { color: var(--christmas-green); }
+
+/* "Add to cart". :not(:disabled) keeps disabled buttons as they are. */
+.card .ds-button-contained:not(:disabled) { background: var(--christmas-red); color: #ffffff; }
+.card .ds-button-contained:not(:disabled):hover { background: var(--christmas-red-hover); }
+.card .ds-button-contained:not(:disabled):active { background: var(--christmas-red-pressed); }
+
+.ds-progress:not(.ds-progress-done) .ds-progress-fill { background: var(--christmas-red); }
