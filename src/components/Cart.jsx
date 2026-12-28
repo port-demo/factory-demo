@@ -1,4 +1,4 @@
-import { setQty } from '../services/cart/index.js'
+import { setQty, itemCount } from '../services/cart/index.js'
 import {
   lineItems,
   subtotal,
@@ -14,11 +14,12 @@ import ProductImage from './ProductImage.jsx'
 
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
+  const count = itemCount(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
   return (
     <aside className="ds-card cart" id="cart">
-      <h2>Your cart</h2>
+      <h2>Your cart ({count} {count === 1 ? 'item' : 'items'})</h2>
       {items.length === 0 && <p className="cart-empty">Your cart is empty.</p>}
       {items.map(({ product, qty, total: lineTotal }) => (
         <div className="line" key={product.id}>
