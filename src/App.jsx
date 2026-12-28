@@ -43,6 +43,7 @@ export default function App() {
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
         <Cart cart={cart} setCart={setCart} />
       </main>
+      <footer className="footer">Demo store: no real orders are placed.</footer>
     </div>
   )
 }
