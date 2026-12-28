@@ -49,6 +49,13 @@ npm run dev   # http://localhost:5173, hot reloads on every change in src/
 the working tree fast-forwards and the browser hot-reloads. Needs a clean tree on `main`
 (untracked files are fine). Tune with `SYNC_INTERVAL_MS` and `SYNC_BRANCH`.
 
+## Factories you run yourself
+
+Two command-line tools in this repo work on the shop from your own machine:
+
+- [byo-factory](byo-factory/README.md): your own agents, governed by a Port factory line with checkpoints and approvals.
+- [shadow-factory](shadow-factory/README.md): one agent that takes a task and opens a pull request, with no Port.
+
 ## Previews and parallel demos
 
 `feature` (the clean app) and `buggy` (the app with known bugs) are the baselines and never change (lock them). `main`
