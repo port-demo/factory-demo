@@ -1,0 +1,2 @@
+// recommendation-service public API. Other code imports from here only, never from ./recommendations.js.
+export { recommend, MAX_RECOMMENDATIONS } from './recommendations.js'
