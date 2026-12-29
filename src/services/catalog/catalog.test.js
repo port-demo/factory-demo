@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { listProducts, getProduct, listCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
+import { listProducts, getProduct, listCategories, listCategoryCounts, filterProducts, parseCategories, productImage, productImageAlt, PLACEHOLDER_IMAGE } from './index.js'
 
 const PUBLIC = join(fileURLToPath(import.meta.url), '..', '..', '..', '..', 'public')
 const MAX_IMAGE_BYTES = 150 * 1024
@@ -72,4 +72,40 @@ test('productImage falls back to the placeholder when a product has no image', (
 test('productImageAlt is empty when the product has no image of its own', () => {
   assert.equal(productImageAlt(getProduct(6)), getProduct(6).imageAlt)
   assert.equal(productImageAlt({ id: 99, name: 'No Photo' }), '')
+})
+
+test('listCategoryCounts has one entry per category and the counts add up to all products', () => {
+  const counts = listCategoryCounts()
+  assert.deepEqual(counts.map((c) => c.category), listCategories())
+  assert.equal(counts.reduce((sum, c) => sum + c.count, 0), listProducts().length)
+  for (const { category, count } of counts) {
+    assert.equal(count, listProducts().filter((p) => p.category === category).length)
+    assert.ok(count > 0)
+  }
+})
+
+test('filterProducts with no types returns every product', () => {
+  assert.equal(filterProducts().length, 16)
+  assert.equal(filterProducts([]).length, 16)
+})
+
+test('filterProducts returns exactly the products of the selected types', () => {
+  const bags = filterProducts(['Bags'])
+  assert.ok(bags.length > 0)
+  assert.ok(bags.every((p) => p.category === 'Bags'))
+  const both = filterProducts(['Bags', 'Drinkware'])
+  assert.equal(both.length, filterProducts(['Bags']).length + filterProducts(['Drinkware']).length)
+  assert.ok(both.every((p) => ['Bags', 'Drinkware'].includes(p.category)))
+})
+
+test('filterProducts returns nothing for a type that does not exist', () => {
+  assert.deepEqual(filterProducts(['Nope']), [])
+})
+
+test('parseCategories keeps known types and ignores unknown or empty ones', () => {
+  assert.deepEqual(parseCategories('Drinkware,Bags'), ['Bags', 'Drinkware'])
+  assert.deepEqual(parseCategories('Bags,Unicorns, ,'), ['Bags'])
+  assert.deepEqual(parseCategories(''), [])
+  assert.deepEqual(parseCategories(undefined), [])
+  assert.deepEqual(parseCategories(null), [])
 })

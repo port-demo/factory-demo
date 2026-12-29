@@ -85,6 +85,19 @@ h1, h2, h3 { font-weight: 500; }
 .section-head h2 { font-size: var(--text-2xl); line-height: 1.35; }
 .section-head p { color: var(--anchor-text-medium); font-size: var(--text-xs); }
 
+/* ---------- Filters ---------- */
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+.filter-count { color: var(--anchor-text-medium); margin-left: var(--space-1); }
+.filter-active { background: var(--anchor-primary); border-color: var(--anchor-primary); color: var(--anchor-text-contrast-high); }
+.filter-active:hover { background: var(--anchor-background-button-contained-hover); }
+.filter-active .filter-count { color: var(--anchor-text-contrast-high); }
+.empty {
+  display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+  padding: var(--space-6) var(--space-4); text-align: center; color: var(--anchor-text-medium);
+  background: var(--anchor-background-primary); border: 1px solid var(--anchor-border-low); border-radius: var(--radius);
+}
+
 /* ---------- Products ---------- */
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--space-3); }
