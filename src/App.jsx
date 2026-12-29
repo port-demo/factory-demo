@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { listProducts } from './services/catalog/index.js'
 import { getCurrentUser } from './services/profile/index.js'
 import { loadCart, addToCart, itemCount } from './services/cart/index.js'
+import { recommend } from './services/recommendation/index.js'
 import { FREE_SHIPPING_THRESHOLD, money } from './services/pricing/index.js'
 import PortGlyph from './design/PortGlyph.jsx'
 import Button from './design/Button.jsx'
@@ -13,6 +14,8 @@ export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
   const count = itemCount(cart)
+  const suggestions = recommend(cart)
+  const add = (id) => setCart((c) => addToCart(c, id))
 
   return (
     <div className="app">
@@ -40,8 +43,8 @@ export default function App() {
         Free shipping on orders over <strong>{money(FREE_SHIPPING_THRESHOLD)}</strong>
       </p>
       <main className="layout">
-        <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <ProductGrid products={listProducts()} onAdd={add} suggestions={suggestions} />
+        <Cart cart={cart} setCart={setCart} suggestions={suggestions} onAdd={add} />
       </main>
     </div>
   )
