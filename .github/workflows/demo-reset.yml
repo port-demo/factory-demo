@@ -47,7 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "$WI" ]; then
-            [[ "$WI" =~ ^wi-[A-Za-z0-9]+$ ]] || { echo "bad work item: $WI"; exit 1; }
+            [[ "$WI" =~ ^(wi|github|slack)-[A-Za-z0-9_.-]+$ ]] || { echo "bad work item: $WI"; exit 1; }
             branches="factory/$WI bugfix/$WI release/$WI"
           else
             branches=$(git ls-remote --heads origin 'factory/*' 'bugfix/*' 'release/*' | awk '{print $2}' | sed 's#refs/heads/##')
