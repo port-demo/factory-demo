@@ -16,13 +16,20 @@ const CATEGORY_HUE = {
   Accessories: 'brown',
 }
 
-export default function ProductGrid({ products, onAdd }) {
+export default function ProductGrid({ products, onAdd, onClearFilters, filtered = false, children }) {
   return (
     <section>
       <div className="section-head">
         <h2>Products</h2>
         <p>{products.length} items</p>
       </div>
+      {children}
+      {products.length === 0 && (
+        <div className="empty">
+          <p>No products match the selected types.</p>
+          {filtered && <Button onClick={onClearFilters}>Clear filters</Button>}
+        </div>
+      )}
       <div className="grid">
         {products.map((p) => {
           const hue = CATEGORY_HUE[p.category] ?? 'grey'
