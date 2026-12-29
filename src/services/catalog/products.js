@@ -4,6 +4,9 @@
 const UNSPLASH_LICENSE = 'Unsplash License'
 const unsplash = (author, authorUrl, sourceUrl) => ({ author, authorUrl, sourceUrl, license: UNSPLASH_LICENSE })
 
+// Best sellers, most popular first. A fixed ranked list of product ids: the catalog's fallback ranking.
+export const POPULAR_PRODUCT_IDS = [3, 6, 5, 2, 11, 1, 14, 4]
+
 export const products = [
   {
     id: 1, name: 'Canvas Backpack', price: 54.0, category: 'Bags',
