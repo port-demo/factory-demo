@@ -1,4 +1,5 @@
 import { setQty } from '../services/cart/index.js'
+import { recommendForCart } from '../services/recommendations/index.js'
 import {
   lineItems,
   subtotal,
@@ -12,8 +13,9 @@ import Button from '../design/Button.jsx'
 import ProgressBar from '../design/ProgressBar.jsx'
 import ProductImage from './ProductImage.jsx'
 
-export default function Cart({ cart, setCart }) {
+export default function Cart({ cart, setCart, onAdd }) {
   const items = lineItems(cart)
+  const recommendations = recommendForCart(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
 
   return (
@@ -51,6 +53,23 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {recommendations.length > 0 && (
+        <section className="recommendations" aria-labelledby="recommendations-title">
+          <h3 id="recommendations-title">You might also like</h3>
+          {recommendations.map((p) => (
+            <div className="recommendation" key={p.id}>
+              <ProductImage product={p} className="thumb" />
+              <span className="recommendation-info">
+                <span className="recommendation-name" title={p.name}>{p.name}</span>
+                <span className="recommendation-price">{money(p.price)}</span>
+              </span>
+              <Button size="small" aria-label={`Add ${p.name} to cart`} onClick={() => onAdd(p.id)}>
+                Add to cart
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
