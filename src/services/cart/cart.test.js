@@ -31,3 +31,8 @@ test('setQty removes the line at zero and updates otherwise', () => {
   assert.equal(setQty(cart, 6, 0).some((l) => l.productId === 6), false)
   assert.equal(setQty(cart, 5, 4).find((l) => l.productId === 5).qty, 4)
 })
+
+test('a cleared cart counts zero and takes products again at quantity 1', () => {
+  assert.equal(itemCount([]), 0)
+  assert.deepEqual(addToCart([], 6), [{ productId: 6, qty: 1 }])
+})

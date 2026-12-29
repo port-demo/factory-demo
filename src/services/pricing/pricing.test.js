@@ -64,3 +64,9 @@ test('crossing the threshold by changing quantity flips shipping', () => {
   assert.equal(shipping(cart), SHIPPING_FLAT)
   assert.equal(shipping(setQty(cart, 15, 2)), 0)
 })
+
+test('cleared cart: subtotal, shipping and total are all zero', () => {
+  assert.equal(subtotal([]), 0)
+  assert.equal(shipping([]), 0)
+  assert.equal(total([]), 0)
+})
