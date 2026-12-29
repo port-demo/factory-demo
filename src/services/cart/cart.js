@@ -28,4 +28,6 @@ export function setQty(cart, productId, qty) {
   return cart.map((l) => (l.productId === productId ? { ...l, qty } : l))
 }
 
+export const clearCart = () => []
+
 export const itemCount = (cart) => cart.reduce((n, l) => n + l.qty, 0)
