@@ -1,4 +1,6 @@
-import { setQty } from '../services/cart/index.js'
+import { addToCart, setQty } from '../services/cart/index.js'
+import { getOrderHistory } from '../services/profile/index.js'
+import { recommendWithFallback } from '../services/recommendations/index.js'
 import {
   lineItems,
   subtotal,
@@ -15,6 +17,7 @@ import ProductImage from './ProductImage.jsx'
 export default function Cart({ cart, setCart }) {
   const items = lineItems(cart)
   const { remaining, percent, unlocked } = freeShippingProgress(cart)
+  const suggestions = recommendWithFallback(cart, getOrderHistory())
 
   return (
     <aside className="ds-card cart" id="cart">
@@ -51,6 +54,23 @@ export default function Cart({ cart, setCart }) {
             now={Math.min(subtotal(cart), FREE_SHIPPING_THRESHOLD)}
           />
         </div>
+      )}
+      {suggestions.length > 0 && (
+        <section className="recs" aria-label="Recommended products">
+          <h3>You might also like</h3>
+          {suggestions.map((product) => (
+            <div className="line" key={product.id}>
+              <span className="line-name">
+                <ProductImage product={product} className="thumb" />
+                <span>{product.name}</span>
+              </span>
+              <span>{money(product.price)}</span>
+              <Button size="small" aria-label={'Add ' + product.name + ' to cart'} onClick={() => setCart(addToCart(cart, product.id))}>
+                Add
+              </Button>
+            </div>
+          ))}
+        </section>
       )}
       <hr />
       <div className="row"><span>Subtotal</span><span>{money(subtotal(cart))}</span></div>
