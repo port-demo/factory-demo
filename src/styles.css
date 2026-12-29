@@ -116,6 +116,18 @@ h1, h2, h3 { font-weight: 500; }
 .row { color: var(--anchor-text-medium); }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
+/* Suggestions ("You might also like"): under the grid and in the cart */
+.suggestions { margin-top: var(--space-6); }
+.suggestions h2 { margin-bottom: var(--space-3); font-size: var(--text-lg); line-height: 1.35; }
+.suggestions-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-3); }
+.suggestion { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border: 1px solid var(--anchor-border-low); border-radius: var(--radius-sm); }
+.suggestion .product-img.thumb { flex: none; width: 48px; height: 36px; }
+.suggestion-body { flex: 1; min-width: 0; }
+.suggestion h3 { font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggestions-compact { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--anchor-border-low); }
+.suggestions-compact h2 { font-size: var(--text-base); margin-bottom: var(--space-2); }
+.suggestions-compact .suggestions-list { grid-template-columns: 1fr; gap: var(--space-2); }
+
 /* Free-shipping tracker */
 .shipping-tracker { margin-top: var(--space-3); }
 .shipping-tracker-text { margin-bottom: 6px; font-size: var(--text-xs); font-weight: 500; color: var(--anchor-text-medium); }
