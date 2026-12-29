@@ -26,6 +26,11 @@ test('addToCart ignores an unknown product', () => {
   assert.equal(addToCart(cart, 999), cart)
 })
 
+test('a cleared cart counts nothing, and adding to it starts a new cart', () => {
+  assert.equal(itemCount([]), 0)
+  assert.deepEqual(addToCart([], 1), [{ productId: 1, qty: 1 }])
+})
+
 test('setQty removes the line at zero and updates otherwise', () => {
   const cart = loadCart()
   assert.equal(setQty(cart, 6, 0).some((l) => l.productId === 6), false)
