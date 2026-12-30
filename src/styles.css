@@ -114,6 +114,14 @@ h1, h2, h3 { font-weight: 500; }
 .line > span:last-child, .row > span:last-child { font-variant-numeric: tabular-nums; }
 .qty { display: inline-flex; gap: var(--space-2); align-items: center; font-variant-numeric: tabular-nums; }
 .row { color: var(--anchor-text-medium); }
+
+/* Related products */
+.related { margin-top: var(--space-3); }
+.related h3 { margin-bottom: var(--space-1); font-size: var(--text-sm); font-weight: 500; }
+.related-item { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-2) 0; }
+.related-item > .line-name { flex: 1; min-width: 0; }
+.related-info { display: flex; flex-direction: column; min-width: 0; }
+.related-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .total { font-weight: 500; font-size: var(--text-base); color: var(--anchor-text-high); }
 
 /* Free-shipping tracker */

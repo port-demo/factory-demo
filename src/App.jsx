@@ -13,6 +13,7 @@ export default function App() {
   const user = getCurrentUser()
   const [cart, setCart] = useState(loadCart)
   const count = itemCount(cart)
+  const addProduct = (id) => setCart((c) => addToCart(c, id))
 
   return (
     <div className="app">
@@ -40,8 +41,8 @@ export default function App() {
         Free shipping on orders over <strong>{money(FREE_SHIPPING_THRESHOLD)}</strong>
       </p>
       <main className="layout">
-        <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <ProductGrid products={listProducts()} onAdd={addProduct} />
+        <Cart cart={cart} setCart={setCart} onAdd={addProduct} />
       </main>
     </div>
   )
