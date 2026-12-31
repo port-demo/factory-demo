@@ -1,5 +1,5 @@
 /* Port Shop design tokens.
-   A trimmed copy of the Port design system ("Anchor"): light theme, semantic names kept 1:1
+   A trimmed copy of the Port design system ("Anchor"): light theme by default and a dark theme under [data-theme='dark'], semantic names kept 1:1
    (--anchor-*) so components can be swapped for the real ones later. Use the semantic tokens,
    never the raw --color-* values, in components. Fonts are loaded from Google Fonts in index.html. */
 :root {
@@ -100,4 +100,52 @@
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration: 180ms;
+
+  color-scheme: light;
+  --anchor-image-filter: none;
+}
+
+/* Dark theme: only the semantic tokens change. The primary action turns white, so its text turns dark. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --anchor-text-low: rgba(255, 255, 255, 0.35);
+  --anchor-text-medium: rgba(255, 255, 255, 0.68);
+  --anchor-text-high: rgba(255, 255, 255, 0.92);
+  --anchor-text-link: #58a6ff;
+  --anchor-text-contrast-high: rgba(0, 0, 0, 0.9);
+
+  --anchor-border-low: #2f2f2f;
+  --anchor-border-medium: #474747;
+  --anchor-border-high: #8a8a8a;
+
+  --anchor-background-primary: #1c1c1c;
+  --anchor-background-dim: #121212;
+  --anchor-background-dim2: #2a2a2a;
+  --anchor-background-disabled: rgba(255, 255, 255, 0.08);
+  --anchor-background-item-hover: rgba(255, 255, 255, 0.06);
+  --anchor-background-item-pressed: rgba(255, 255, 255, 0.12);
+
+  --anchor-primary: #ffffff;
+  --anchor-background-button-contained-hover: #d3d3d3;
+  --anchor-background-button-contained-pressed: #b0b0b0;
+
+  --anchor-alert: #ff6b6b;
+  --anchor-background-success: rgba(79, 205, 68, 0.2);
+
+  --anchor-purple-high: #c9c3ff;
+  --anchor-ocean-blue-high: #a9c4f5;
+  --anchor-blue-high: #a5b4ff;
+  --anchor-turquoise-high: #6fe0e8;
+  --anchor-green-high: #7fdc8a;
+  --anchor-lime-high: #c6df7a;
+  --anchor-yellow-high: #f2cf6b;
+  --anchor-orange-high: #ffb872;
+  --anchor-brown-high: #e3b093;
+  --anchor-red-high: #ff9a86;
+  --anchor-pink-high: #ff8ccc;
+  --anchor-grey-high: #b5b5b5;
+
+  /* Product photos are light: soften them slightly on the dark surface. */
+  --anchor-image-filter: brightness(0.9);
 }
