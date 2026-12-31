@@ -7,6 +7,7 @@ import PortGlyph from './design/PortGlyph.jsx'
 import Button from './design/Button.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
+import Recommendations from './components/Recommendations.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
 
 export default function App() {
@@ -41,7 +42,10 @@ export default function App() {
       </p>
       <main className="layout">
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
-        <Cart cart={cart} setCart={setCart} />
+        <div className="side">
+          <Cart cart={cart} setCart={setCart} />
+          <Recommendations cart={cart} onAdd={(id) => setCart((c) => addToCart(c, id))} />
+        </div>
       </main>
     </div>
   )
