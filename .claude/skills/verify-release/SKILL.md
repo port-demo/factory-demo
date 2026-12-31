@@ -5,7 +5,7 @@ description: Confirm a released shop bug fix on its live release preview by repe
 
 Input: `release_url`, `repro_steps`, `scope` and `out_of_scope` from earlier stages.
 
-1. Wait for `release_url` to answer 200 with the bounded `curl` loop in `browser-check` (it can take a minute to go live
+1. Wait for `release_url` to serve the app (200, not the releasing page) with the bounded `curl` loop in `browser-check` (it can take a minute to go live
    after the merge). Only then open it in the browser.
 2. Repeat the `repro_steps` on the release preview. For each problem in `scope`, record what you did, what you saw
    and whether it now matches the expected behaviour.
