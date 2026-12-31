@@ -13,6 +13,7 @@ name: pr-preview
 #   to the work item in Port as the preview_url artifact.
 # - PR closed without merging: removes pr-<number>/.
 # - Push to release/wi-XXXX (a merge): publishes it at release-wi-XXXX/.
+#   Until then release-wi-XXXX/ holds a "releasing" page (scripts/releasing.html) that opens the app once it is there.
 # - Push to main, feature or buggy: publishes that baseline at main/, feature/ or buggy/ so it can be compared with a preview.
 # All previews share the gh-pages branch; scripts/publish-preview.sh retries so parallel runs don't collide.
 on:
@@ -49,7 +50,7 @@ jobs:
       - name: Work item from the branch
         id: wi
         run: |
-          wi=$(echo "$HEAD" | sed -nE 's#^(factory|bugfix)/(wi-[A-Za-z0-9]+)$#\2#p')
+          wi=$(echo "$HEAD" | sed -nE 's#^(factory|bugfix)/((wi|github|slack)-[A-Za-z0-9_.-]+)$#\2#p')
           # The line decides the baseline: bug fixes start from the buggy app, features from the clean one.
           case "$HEAD" in bugfix/*) baseline=buggy ;; *) baseline=feature ;; esac
           echo "id=$wi" >> "$GITHUB_OUTPUT"
@@ -72,6 +73,12 @@ jobs:
             echo "created release/$WI from $BASELINE ($sha)"
           fi
           gh pr edit "$PR" --repo "$GITHUB_REPOSITORY" --base "release/$WI"
+
+      - name: Releasing page at release-<work item>/
+        if: github.event.action != 'closed' && steps.wi.outputs.id != ''
+        env:
+          WI: ${{ steps.wi.outputs.id }}
+        run: scripts/publish-releasing.sh "$WI"
 
       - uses: actions/setup-node@v5
         if: github.event.action != 'closed'
@@ -124,11 +131,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # A branch that was just created is still the baseline: publishing it would show the old app at the release link.
+      - name: Releasing page
+        if: github.event.created
+        run: scripts/publish-releasing.sh "${GITHUB_REF_NAME#release/}"
       - uses: actions/setup-node@v5
+        if: ${{ !github.event.created }}
         with:
           node-version: 22
           cache: npm
       - name: Build and publish
+        if: ${{ !github.event.created }}
         run: |
           dir="release-${GITHUB_REF_NAME#release/}"
           npm ci
