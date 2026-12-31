@@ -21,9 +21,10 @@ Every bash call is killed after about 5 minutes, and a hung browser step has cos
 ## Wait for the preview
 The release preview can take a minute to go live after the merge. Poll with a short bounded `curl`, one command per try:
 ```bash
-for i in 1 2 3 4 5 6 7 8; do c=$(curl -ks -m 10 -o /dev/null -w '%{http_code}' "$URL"); echo "$i $c"; [ "$c" = 200 ] && break; sleep 15; done
+for i in 1 2 3 4 5 6 7 8; do c=$(curl -ks -m 10 -o /tmp/page.html -w '%{http_code}' "$URL?t=$i"); grep -q 'name="releasing"' /tmp/page.html && c=releasing; echo "$i $c"; [ "$c" = 200 ] && break; sleep 15; done
 ```
-That is at most about 3.5 minutes. If it never returns 200, report `failed` with the status code. Do not start a browser.
+`releasing` means the release is not published yet: the URL still shows the placeholder. That is at most about 3.5
+minutes. If it never prints 200, report `failed` with the last status. Do not start a browser.
 
 ## Run a check
 Write the script outside the repo as a **CommonJS `.cjs` file** (for example `/tmp/check.cjs`) and run it with
