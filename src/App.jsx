@@ -8,6 +8,7 @@ import Button from './design/Button.jsx'
 import ProductGrid from './components/ProductGrid.jsx'
 import Cart from './components/Cart.jsx'
 import LiveBadge from './components/LiveBadge.jsx'
+import Footer from './components/Footer.jsx'
 
 export default function App() {
   const user = getCurrentUser()
@@ -43,6 +44,7 @@ export default function App() {
         <ProductGrid products={listProducts()} onAdd={(id) => setCart((c) => addToCart(c, id))} />
         <Cart cart={cart} setCart={setCart} />
       </main>
+      <Footer />
     </div>
   )
 }
