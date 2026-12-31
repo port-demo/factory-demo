@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Stands in at release-<work item>/ until the release is published. The meta tag below is how this page
+         (and the verifier) tells it apart from the app. -->
+    <meta name="releasing" content="true" />
+    <title>Releasing · Port Shop</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        box-sizing: border-box; margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+        font: 14px/1.5 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f7f8fa; color: #16181d;
+      }
+      main {
+        width: min(360px, 100%); box-sizing: border-box; padding: 32px; text-align: center;
+        background: #fff; border: 1px solid #e3e6ec; border-radius: 8px;
+      }
+      h1 { margin: 0 0 8px; font-size: 18px; font-weight: 500; }
+      p { margin: 0; color: #5c6270; }
+      .bar { height: 8px; margin-top: 24px; border-radius: 999px; background: #eceef2; overflow: hidden; }
+      .bar::before {
+        content: ''; display: block; width: 40%; height: 100%; border-radius: inherit; background: #000;
+        animation: slide 1.4s ease-in-out infinite;
+      }
+      @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) { .bar::before { width: 100%; animation: pulse 2s ease-in-out infinite; } }
+      @keyframes pulse { 50% { opacity: 0.3; } }
+    </style>
+  </head>
+  <body>
+    <main role="status">
+      <h1>Releasing your change</h1>
+      <p id="note">This page opens the app as soon as it is published.</p>
+      <div class="bar" aria-hidden="true"></div>
+    </main>
+    <script>
+      const started = Date.now()
+      // Ask for a new URL each time: GitHub Pages lets browsers keep a page for 10 minutes.
+      async function check() {
+        try {
+          const res = await fetch('./index.html?t=' + Date.now(), { cache: 'no-store' })
+          const html = res.ok ? await res.text() : ''
+          if (html && !html.includes('name="releasing"')) return location.replace('./?v=' + Date.now())
+        } catch {
+          // Offline or mid-deploy: try again.
+        }
+        if (Date.now() - started > 5 * 60 * 1000) {
+          document.getElementById('note').textContent =
+            'This is taking longer than usual. Check the pr-preview run on GitHub. This page keeps trying.'
+        }
+        setTimeout(check, 3000)
+      }
+      check()
+    </script>
+  </body>
+</html>
